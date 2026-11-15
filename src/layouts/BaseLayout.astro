@@ -78,41 +78,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <slot />
 
-    <!-- Cookie Consent Banner -->
-    <div id="cookie-banner" class="cookie-banner" aria-hidden="true">
-      <div class="container">
-        <div class="cookie-content">
-          <p>This website uses essential cookies to ensure you get the best experience. By continuing to use this site, you agree to my <a href="/privacy">Privacy Policy</a>.</p>
-          <div class="cookie-actions">
-            <button id="accept-cookies" class="btn btn-primary btn-sm">Accept</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <button id="scrollToTop" aria-label="Back to top">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
     <script>
       // DOM Elements
-      const cookieBanner = document.getElementById("cookie-banner");
-      const acceptBtn = document.getElementById("accept-cookies");
       const scrollBtn = document.getElementById("scrollToTop");
-
-      // Cookie Consent Logic
-      if (cookieBanner && !localStorage.getItem("cookies-accepted")) {
-        cookieBanner.classList.add("visible");
-        cookieBanner.setAttribute("aria-hidden", "false");
-        scrollBtn?.classList.add("cookie-offset");
-      }
-
-      acceptBtn?.addEventListener("click", () => {
-        localStorage.setItem("cookies-accepted", "true");
-        cookieBanner?.classList.remove("visible");
-        cookieBanner?.setAttribute("aria-hidden", "true");
-        scrollBtn?.classList.remove("cookie-offset");
-      });
 
       // Scroll-to-top
       window.addEventListener("scroll", () => {
