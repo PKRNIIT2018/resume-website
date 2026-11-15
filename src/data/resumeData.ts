@@ -120,7 +120,10 @@ export const resumeData: ResumeData = {
                 "Local LLM Privacy Strategy (Ollama)",
                 "NotebookLM (Research & Synthesis)",
                 "Perplexity",
-                "Microsoft Copilot"
+                "Microsoft Copilot",
+                "Google Gemini",
+                "Claude",
+                "Codex"
             ]
         },
         {
@@ -159,7 +162,7 @@ export const resumeData: ResumeData = {
             company: "IBM",
             location: "Bratislava, Slovakia",
             role: "Enterprise Applications — Technical Business Analysis & Product Delivery (functional focus)",
-            period: "04/2018 – Present (start date pending verification)",
+            period: "04/2018 – Present",
             achievements: [
                 "Supported Agile delivery of global enterprise applications, including backlog refinement and coordination across distributed teams.",
                 "Elicited, analyzed, and documented business and technical requirements using BRDs, FRDs, user stories, and acceptance criteria.",

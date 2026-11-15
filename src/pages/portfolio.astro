@@ -5,12 +5,12 @@ import Footer from "../components/Footer.astro";
 
 import { resumeData } from "../data/resumeData";
 
-const projects = resumeData.projects;
+const projects = resumeData.projects.filter((project) => project.id === 1 || project.id === 2);
 ---
 
 <BaseLayout
-  title="Portfolio - Prasanth Kunnumal Ramesh, PMP® | Projects & Achievements"
-  description="Explore my portfolio of enterprise projects, product ownership initiatives, and technical leadership achievements spanning 20+ years."
+  title="Projects & Results | Prasanth Kunnumal Ramesh, PMP®"
+  description="Two selected enterprise case studies in technical business analysis and delivery."
 >
   <Header />
 
@@ -18,60 +18,10 @@ const projects = resumeData.projects;
     <!-- Hero Section -->
     <section class="page-hero">
       <div class="container">
-        <h1>Impact & Projects</h1>
+        <h1>Projects & Results</h1>
         <p class="lead">
-          A collection of enterprise solutions and innovations where I've bridged the gap between business vision and technical execution.
+          Two selected enterprise case studies. Claims are limited to verified delivery contributions.
         </p>
-      </div>
-    </section>
-
-    <!-- Filter Section -->
-    <section class="filter-section" aria-label="Filter projects">
-      <div class="container">
-        <div class="filters-container">
-          <div class="filters" role="tablist" aria-label="Project categories">
-            <button 
-              class="filter-btn active" 
-              data-filter="all" 
-              role="tab" 
-              aria-selected="true"
-              aria-controls="projects-grid"
-              tabindex="0"
-            >All Projects</button>
-            <button 
-              class="filter-btn" 
-              data-filter="featured" 
-              role="tab" 
-              aria-selected="false"
-              aria-controls="projects-grid"
-              tabindex="-1"
-            >Featured</button>
-            <button 
-              class="filter-btn" 
-              data-filter="enterprise" 
-              role="tab" 
-              aria-selected="false"
-              aria-controls="projects-grid"
-              tabindex="-1"
-            >Enterprise</button>
-            <button 
-              class="filter-btn" 
-              data-filter="analytics" 
-              role="tab" 
-              aria-selected="false"
-              aria-controls="projects-grid"
-              tabindex="-1"
-            >Analytics</button>
-            <button 
-              class="filter-btn" 
-              data-filter="innovation" 
-              role="tab" 
-              aria-selected="false"
-              aria-controls="projects-grid"
-              tabindex="-1"
-            >Innovation</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -97,7 +47,11 @@ const projects = resumeData.projects;
                 <div class="project-content">
                   <span class="project-role">{project.role}</span>
                   <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <dl class="case-study">
+                    <div><dt>Challenge</dt><dd>Complex enterprise delivery requiring alignment across business, technical, and delivery stakeholders.</dd></div>
+                    <div><dt>Contribution</dt><dd>{project.description}</dd></div>
+                    <div><dt>Result</dt><dd>{project.metric}</dd></div>
+                  </dl>
                   <div class="project-tags">
                     {project.tags.map((tag) => (
                       <span class="badge">{tag}</span>
