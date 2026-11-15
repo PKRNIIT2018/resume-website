@@ -3,8 +3,8 @@ const currentPath = Astro.url.pathname;
 
 const navItems = [
   { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Portfolio", path: "/portfolio" },
+  { name: "Experience", path: "/about" },
+  { name: "Projects & Results", path: "/portfolio" },
   { name: "Contact", path: "/contact" },
 ];
 ---
@@ -16,7 +16,7 @@ const navItems = [
       <span class="logo-text">Prasanth Kunnumal Ramesh</span>
     </a>
 
-    <button class="mobile-menu-toggle" aria-label="Toggle menu" id="menuToggle">
+    <button class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false" id="menuToggle">
       <span class="hamburger"></span>
     </button>
 
@@ -34,6 +34,9 @@ const navItems = [
           </li>
         ))
       }
+      <li class="nav-resume-li">
+        <a class="btn-resume-nav" href="/resume">Download CV <span aria-hidden="true">(PDF)</span></a>
+      </li>
     </ul>
   </nav>
 </header>
@@ -47,12 +50,16 @@ const navItems = [
   const openMenu = () => {
     navLinks?.classList.add("active");
     menuToggle?.classList.add("active");
+    menuToggle?.setAttribute("aria-expanded", "true");
+    menuToggle?.setAttribute("aria-label", "Close navigation menu");
     overlay?.classList.add("active");
   };
 
   const closeMenu = () => {
     navLinks?.classList.remove("active");
     menuToggle?.classList.remove("active");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Open navigation menu");
     overlay?.classList.remove("active");
   };
 
@@ -71,6 +78,13 @@ const navItems = [
       !overlay?.contains(e.target as Node)
     ) {
       closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks?.classList.contains("active")) {
+      closeMenu();
+      menuToggle?.focus();
     }
   });
 
@@ -180,12 +194,17 @@ const navItems = [
     transform: rotate(-45deg);
   }
 
-  .nav-links {
+   .nav-links {
     display: flex;
     gap: var(--space-6);
     list-style: none;
     margin: 0;
-  }
+   }
+
+   .nav-resume-li {
+     display: flex;
+     align-items: center;
+   }
 
   .nav-links a {
     color: var(--text);
@@ -277,7 +296,7 @@ const navItems = [
       height: 3rem;
     }
 
-    .nav-links {
+     .nav-links {
       position: fixed;
       top: var(--header-height);
       right: -100%;
@@ -291,11 +310,13 @@ const navItems = [
       padding: var(--space-4);
       transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: var(--shadow-xl);
-      overflow-y: auto; /* Handle long menus */
+       overflow-y: auto; /* Handle long menus */
+       visibility: hidden;
     }
 
-    .nav-links.active {
-      right: 0;
+     .nav-links.active {
+       right: 0;
+       visibility: visible;
     }
 
     .nav-links li {
