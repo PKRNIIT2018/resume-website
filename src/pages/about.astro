@@ -171,8 +171,8 @@ const formatBold = (text: string) =>
               <h3>Professional Snapshot</h3>
               <ul class="info-list">
                 <li><strong>Current focus:</strong> Enterprise applications, technical BA and product delivery at IBM</li>
-                <li><strong>Credential:</strong> PMP® (additional certification status to be verified)</li>
-                <li><strong>Global Exp:</strong> 5 Countries</li>
+                <li><strong>Credentials:</strong> PMP®, MCT, MCTS, MCAD (.NET)</li>
+                <li><strong>Global Exp:</strong> 4 Countries (SK, SA, QA, IN)</li>
                 <li><strong>Impact:</strong> 30+ Member Teams</li>
                 <li><strong>Notice Period:</strong> {resumeData.personalInfo.noticePeriod}</li>
                 <li>
@@ -266,14 +266,34 @@ const formatBold = (text: string) =>
           <div class="cred-category animate-on-scroll">
             <h3>Key Certifications</h3>
             <ul class="cred-list">
-              {resumeData.certifications.slice(0, 4).map(cert => <li>{cert}</li>)}
+              {resumeData.certifications.slice(0, 6).map(cert => <li>{cert}</li>)}
             </ul>
           </div>
           <div class="cred-category animate-on-scroll">
             <h3>Top Skills</h3>
             <div class="skills-flex">
-              {resumeData.skills[1].items.slice(0, 8).map(skill => <span class="skill-tag">{skill}</span>)}
+              {resumeData.skills[1].items.slice(0, 10).map(skill => <span class="skill-tag">{skill}</span>)}
             </div>
+          </div>
+          <div class="cred-category animate-on-scroll">
+            <h3>Education</h3>
+            <ul class="cred-list">
+              {resumeData.education.map(edu => (
+                <li>
+                  <strong>{edu.degree}</strong> — {edu.institution} ({edu.year})
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="cred-category animate-on-scroll">
+            <h3>Languages</h3>
+            <ul class="cred-list">
+              {resumeData.languages.map(lang => (
+                <li>
+                  <strong>{lang.language}</strong> — {lang.level}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

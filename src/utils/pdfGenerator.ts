@@ -124,6 +124,17 @@ export function generateDynamicResumePDF() {
     resumeData.certifications.forEach(cert => {
         addText(`• ${cert}`, SIZE_BODY, 'normal', [0, 0, 0], 2);
     });
+    y += 4;
+
+    // Languages
+    addText('LANGUAGES', SIZE_HEADER, 'bold', [0, 102, 204], 4);
+    addText(
+        resumeData.languages.map(lang => `${lang.language} (${lang.level})`).join(' • '),
+        SIZE_BODY,
+        'normal',
+        [0, 0, 0],
+        4
+    );
 
     // Save the PDF
     doc.save(`Resume_${resumeData.personalInfo.name.replace(/\s+/g, '_')}.pdf`);

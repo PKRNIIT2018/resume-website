@@ -10,14 +10,14 @@ Senior Technical Business Analyst | Product Owner | PMP® | Enterprise Applicati
 - Allowed legitimate personal email addresses to contact the owner (browser and server validation).
 - Removed unverified 24–48 hour response guarantees.
 
-## Items requiring human verification before publication
-1. **IBM employment date**: earlier background supplied April 2018, repository stated April 2019; displayed as April 2018 *pending verification*. Confirm the official date and whether the NVSSoft overlap through May 2018 is accurate.
-2. **IBM formal title**: functional responsibilities do not prove the official HR job title. Keep this distinction in LinkedIn and CV.
-3. **Certifications**: validate current PMP, MCT, Scrum and other credential statuses and linked badges.
-4. **Projects and impact**: verify actual ownership, deployment status and measurable outcomes for each portfolio entry; no unsubstantiated percentages.
-5. **Work authorization**: reconfirm the precise Slovak work authorization wording before publication.
-6. **LinkedIn**: the public profile was unavailable for complete review. Compare an exported LinkedIn PDF before editing LinkedIn.
-7. **CV download**: dynamic PDF generator already exists in the repository; check that its entry point is discoverable and run extraction tests before calling it ATS-compliant.
+## LinkedIn Export Reconciliation (2026-12-12)
+1. **IBM employment date & title**: Confirmed against exported LinkedIn PDF (`Senior Technical Business Analyst`, `April 2019 – Present`), resolving the earlier `04/2018` vs `04/2019` discrepancy and eliminating overlap with NVSSoft (`June 2013 – May 2018`).
+2. **Early career & education**: Synced `2004–2008` roles (`SYNERGETICS IT Services Ltd.`, `Expert Information Technology (EIT Corp, Licensee of NIIT Ltd)`, `NIIT – Cochin Ravipuram Centre`), education (`BCA` at Madurai Kamaraj University `2001–2003`, `GNIIT` `2002–2004`, `BVB` `1989–2001`), certifications (`PMP®`, `MCT`, `MCTS`, `MCAD`, `Scrum Fundamentals Certified Prep`), and languages (`English`, `Malayalam`, `Hindi`, `Slovak`) to match LinkedIn.
+3. **Claims discipline preserved**: Kept evidence-led wording instead of copying LinkedIn's unverifiable absolutes (e.g. `100%` completion/availability claims).
+4. **Pending owner confirmation**:
+   - Contact email standardized to `prasanth.k.ramesh@gmail.com` across the website, generated CV, and `src/pages/api/contact.ts`.
+   - Confirm active status of older Microsoft/Scrum credentials (`Scrum Fundamentals Certified Prep`, `MCTS`, `MCAD`, `MCT`) and Credly badge alignment.
+   - Verify whether `indiansinslovakia` / analytics exploration projects remain excluded from `/portfolio` (currently filtered to `id === 1 || id === 2`).
 
 ## Acceptance checklist
 - Run npm ci, npm run build, and npx astro check (install @astrojs/check if necessary).

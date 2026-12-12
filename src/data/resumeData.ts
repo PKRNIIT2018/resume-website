@@ -76,83 +76,84 @@ export const resumeData: ResumeData = {
 
     personalInfo: {
         name: "Prasanth Kunnumal Ramesh",
-        title: "Senior Technical Business Analyst | Product Owner",
-        location: "Pezinok, Slovakia",
+        title: "Senior Technical Business Analyst | Product Owner | PMP®",
+        location: "Bratislava, Slovakia",
         email: "prasanth.k.ramesh@gmail.com",
         linkedin: "linkedin.com/in/prasanthkr",
         website: "https://resume-prasanthkr.vercel.app",
-        workAuthorization: "Authorized to work in Slovakia without employer sponsorship",
+        workAuthorization: "Permanent resident in Slovakia; authorized to work without employer sponsorship",
         noticePeriod: "2 Months (Negotiable)",
-        availability: "Open to Senior BA, Product Owner and IT Project Manager roles"
+        availability: "Open to Senior Technical BA, Senior BA, Product Owner, and IT Project Manager roles (Bratislava, hybrid, or remote)"
     },
 
     hero: {
         highlightLine: "20+ Years in Enterprise IT Delivery and Business Analysis",
-        description: "I help business and technical teams translate complex requirements into clear, technically feasible enterprise solutions, combining structured delivery methods with practical AI-assisted analysis.",
+        description: "I translate complex business requirements into practical, technically feasible enterprise solutions—bridging stakeholders, product teams, architects, and engineers across API integrations, financial workflows, and Agile delivery.",
     },
 
     executiveSummary:
-        "IT professional with 20+ years of international experience across enterprise applications, technical business analysis, project delivery, and team leadership. Experienced in enterprise invoicing and financial workflows, API and systems integration requirements, data mapping, backlog refinement, stakeholder coordination, and Agile delivery. PMP-certified, with experience leading cross-functional teams of more than 30 people. Exploring practical AI-assisted analysis and documentation with human review and appropriate security controls.",
+        "IT professional with 20+ years of international experience across enterprise software delivery, technical business analysis, project management, product ownership, and technical consulting. At IBM, experience spans enterprise invoicing and financial application workflows, cross-system integrations, API requirements, backlog management, acceptance criteria, user acceptance testing (UAT), and production support coordination. Earlier in my career, managed enterprise document management projects, coordinated cross-functional teams of 30+ people, and held technical training and leadership roles internationally. PMP®-certified, combining structured project delivery with Agile ways of working and practical AI-assisted analysis under human review and security controls.",
 
     coreCompetencies: [
-        "SDLC",
+        "Requirements Engineering",
+        "Technical Business Analysis",
+        "Product Ownership & Backlog Management",
+        "Enterprise Applications & Systems Integration",
+        "API Requirements & Data Mapping",
         "Agile Scrum & Kanban",
-        "Product Ownership",
         "User Stories & Acceptance Criteria",
-        "Backlog Grooming & Sprint Planning",
+        "UAT & Production Support Coordination",
         "Stakeholder Management",
-        "UAT Coordination",
-        "Functional & Non-Functional Requirements",
-        "Data Mapping",
-        "API & Integration Requirements",
-        "Risk & Dependency Management"
+        "Financial & Invoicing Workflows",
+        "AI-Assisted Analysis & Process Improvement"
     ],
 
     skills: [
         {
             category: "AI-Assisted Analysis & Automation",
             items: [
-                "Agentic AI Workflows (AntiGravity)",
-                "Prompt Engineering",
-                "IBM watsonx Code Assistant",
                 "IBM BOB",
-                "Local LLMs (Ollama)",
-                "Local LLM Privacy Strategy (Ollama)",
+                "IBM watsonx Code Assistant",
                 "NotebookLM (Research & Synthesis)",
                 "Perplexity",
-                "Microsoft Copilot",
                 "Google Gemini",
                 "Claude",
-                "Codex"
+                "Codex",
+                "Microsoft Copilot",
+                "Ollama (Local LLMs)",
+                "Agentic AI Workflows (AntiGravity)",
+                "Prompt Engineering"
             ]
         },
         {
             category: "Business Analysis & Product Delivery",
             items: [
-                "Product Ownership",
+                "Requirements Engineering",
                 "Technical Business Analysis",
-                "Agile Delivery",
-                "Strategic Planning",
-                "IT Strategy",
-                "Digital Transformation",
-                "Enterprise Architecture",
-                "Cross-functional Team Leadership",
-                "Stakeholder Communication",
-                "Requirements Documentation",
+                "Product Ownership",
+                "Agile Methodologies (Scrum & Kanban)",
+                "Stakeholder Management",
+                "Backlog Grooming & Sprint Planning",
+                "User Stories & Acceptance Criteria",
+                "UAT & Production Support Coordination",
+                "Data Mapping & Process Analysis",
                 "Jira & Confluence",
-                "Software Development Life Cycle (SDLC)"
+                "Software Development Life Cycle (SDLC)",
+                "Enterprise Architecture"
             ]
         },
         {
             category: "Technical & Enterprise Systems",
             items: [
+                "API & Cross-System Integrations",
+                "JSON, CSV & Flat-File Data Analysis",
                 "Python (Pandas, Jupyter)",
-                "Node.js",
-                "C# .NET / ASP.NET",
                 "SQL Server / PostgreSQL",
+                "C# .NET / ASP.NET / ADO.NET",
                 "IBM Cloud",
-                "Git & Technical Documentation",
-                "Vulnerability Management"
+                "Arcmate Enterprise & EziFlow / Tarasol",
+                "Vulnerability Management",
+                "Git & Technical Documentation"
             ]
         }
     ],
@@ -161,104 +162,142 @@ export const resumeData: ResumeData = {
         {
             company: "IBM",
             location: "Bratislava, Slovakia",
-            role: "Enterprise Applications — Technical Business Analysis & Product Delivery (functional focus)",
-            period: "04/2018 – Present",
+            role: "Senior Technical Business Analyst",
+            period: "04/2019 – Present",
             achievements: [
-                "Supported Agile delivery of global enterprise applications, including backlog refinement and coordination across distributed teams.",
-                "Elicited, analyzed, and documented business and technical requirements using BRDs, FRDs, user stories, and acceptance criteria.",
-                "Partnered with product managers, architects, and engineering teams to translate business needs into scalable technical solutions.",
-                "Contributed to backlog refinement, sprint planning, reviews, and UAT coordination for enterprise application releases.",
-                "Performed application and infrastructure vulnerability assessments to support enterprise security and compliance standards.",
+                "Facilitated daily Scrum ceremonies, sprint planning, reviews, and retrospectives while managing complex product backlogs across global IBM business units.",
+                "Collaborated with global stakeholders to map invoice data enrichment workflows, translating complex business needs into Jira technical specifications and developer-ready user stories.",
+                "Liaised with application owners worldwide to standardize data processing, extraction, and loading procedures across the IBM ecosystem.",
+                "Analyzed large datasets in JSON, CSV, and flat-file formats to validate processing logic against business objectives and support monthly and quarterly stakeholder insights.",
+                "Supported release quality through acceptance criteria, user acceptance testing (UAT), production support coordination, and application/infrastructure vulnerability assessments.",
                 {
                     title: "AI-Enhanced Productivity:",
                     items: [
-                        "Applied AI-assisted analysis techniques to support requirements discovery, technical documentation, and understanding of legacy systems; quantitative impact has not yet been independently verified.",
-                        "Explored IBM watsonx Code Assistant and IBM BOB to support codebase and system-behavior analysis alongside SME review.",
-                        "Conducted regulatory and domain research using Perplexity and Gemini to support compliance-driven requirements.",
-                        "Used NotebookLM to help synthesize technical documentation during discovery and learning.",
-                        "Explored agentic workflows for requirements synthesis, data mapping, and documentation tasks."
+                        "Leveraged IBM BOB and IBM watsonx Code Assistant to analyze legacy system logic and support the translation of code into clear business requirements alongside SME review.",
+                        "Utilized NotebookLM to synthesize public technical standards and industry whitepapers into structured reference material.",
+                        "Applied Perplexity and Google Gemini for research into global data trends and public compliance frameworks.",
+                        "Explored agentic workflows and AI-assisted documentation with human review, confidentiality safeguards, and measurable business value."
                     ]
                 }
             ]
         },
 
         {
-            company: "NVSSoft",
+            company: "New Vision Systems (NVSSoft)",
             location: "Riyadh, Saudi Arabia",
             role: "Account Project Manager / Team Lead",
             period: "06/2013 – 05/2018",
             achievements: [
-                "Managed end-to-end delivery of enterprise Document Management Systems (DMS) for government and corporate clients.",
-                "Led cross-functional teams of 30+ resources across development, QA, and support functions.",
-                "Oversaw project planning, scheduling, budgeting, risk management, and stakeholder communication.",
-                "Managed vendor relationships and platform integrations for Arcmate and Tarasol solutions.",
-                "Established document control, auditability, and traceability frameworks aligned with enterprise governance standards."
+                "Directed and developed cross-functional teams of 30+ members across development, QA, and support for enterprise Document Management Systems (DMS).",
+                "Orchestrated end-to-end project lifecycles—encompassing strategic planning, resource allocation, KPI monitoring, and proactive risk mitigation—for government and tier-1 enterprise clients.",
+                "Managed high-value vendor relationships, complex supplier negotiations, and transparent communication with internal teams and external stakeholders.",
+                "Implemented delivery workflows, high-quality technical documentation, and rigorous document control and traceability frameworks for Arcmate and Tarasol platforms.",
+                "Certified Arcmate Administrator (7.2, 8 Enterprise, Capture 2.0, EziFlow) and Certified Kodak Scanner Maintenance Specialist supporting large-scale archiving projects."
             ]
         },
 
         {
-            company: "APTECH EUROPE",
+            company: "Aptech Europe",
             location: "Bratislava, Slovakia",
             role: "Training Manager",
             period: "08/2010 – 04/2012",
             achievements: [
-                "Designed and delivered advanced technical training programs covering SDLC, programming, and project management.",
-                "Managed and mentored a team of certified trainers to ensure consistent instructional quality.",
-                "Collaborated with industry professionals to align curricula with evolving market and technology trends."
+                "Directed the design and delivery of advanced training modules covering the software development lifecycle (SDLC), programming languages, and project management methodologies.",
+                "Managed a multidisciplinary team of certified trainers at the Bratislava center (Palisády 33), overseeing technical mentorship and rigorous assessment frameworks.",
+                "Managed training budgets and cultivated corporate and academic partnerships to align curricula with European IT labor market needs."
             ]
         },
 
         {
-            company: "Alamana Training and Education (Aptech Qatar)",
+            company: "Aptech Qatar",
             location: "Doha, Qatar",
-            role: "Corporate Trainer / Assistant Academic Head",
-            period: "08/2008 – 07/2010",
+            role: "Assistant Academic Head",
+            period: "08/2008 – 06/2010",
             achievements: [
-                "Led academic operations and managed a team of trainers delivering enterprise-focused technical education.",
-                "Oversaw electronic course management systems to support digital learning delivery.",
-                "Recognized as Best Trainer of Aptech Qatar (2008–2009) and achieved Toastmasters Competent Leader certification."
+                "Directed a team of 7 certified trainers, overseeing daily academic operations, end-to-end faculty recruitment, technical interviewing, and instructional quality control.",
+                "Led the Electronic Course Management (ECM) department and conducted Training Needs Analysis (TNA) to support online and blended learning delivery.",
+                "Engineered software engineering curricula and was awarded \"Best Trainer of Aptech Qatar\" (2008–2009), alongside Toastmasters CL and CC certifications."
             ]
         },
 
         {
-            company: "Aptech Bangalore",
-            location: "Bangalore, India",
-            role: "Technical Consultant / Trainer",
-            period: "2004 – 2008",
+            company: "SYNERGETICS IT Services Ltd.",
+            location: "Karnataka, India",
+            role: "Senior Executive Trainer",
+            period: "01/2008 – 08/2008",
             achievements: [
-                "Delivered technical consulting and training in C#, ASP.NET, ADO.NET, and software design principles.",
-                "Conducted corporate workshops on SDLC best practices and application architecture.",
-                "Supported enterprise teams by identifying skill gaps and recommending targeted upskilling programs."
+                "Provided technical advisory, code review, and software design-pattern guidance to teams building enterprise .NET applications (C#, ASP.NET, ADO.NET).",
+                "Bridged front-end requirements and back-end logic during web application delivery while designing and delivering corporate technical training.",
+                "Conducted skill gap analyses and SDLC best-practice workshops for corporate engineering teams."
+            ]
+        },
+
+        {
+            company: "Expert Information Technology (EIT Corp, Licensee of NIIT Ltd)",
+            location: "Thrissur, Kerala, India",
+            role: "Technical Trainer",
+            period: "01/2004 – 08/2006",
+            achievements: [
+                "Delivered specialized technical instruction in software engineering foundations and supervised student development projects aligned with industry standards.",
+                "Administered Electronic Course Management (ECM) software, audited training materials, and streamlined student progress tracking workflows.",
+                "Acted as primary liaison between the local branch and Head Office to synchronize curriculum delivery and operational goals."
+            ]
+        },
+
+        {
+            company: "NIIT – Cochin Ravipuram Centre",
+            location: "Kochi, Kerala, India",
+            role: "Trainer",
+            period: "2004 – 2006",
+            achievements: [
+                "Coached and mentored students in core software engineering principles, clean-code project architecture, and debugging workflows.",
+                "Guided students through career pathing and industry readiness to bridge academic theory and professional IT roles."
             ]
         }
     ],
 
     education: [
         {
-            degree: "Bachelor of Science in Computer Science",
+            degree: "Bachelor of Computer Applications (BCA), Computer Science",
             institution: "Madurai Kamaraj University",
-            year: "2000 – 2004"
+            year: "2001 – 2003"
+        },
+        {
+            degree: "GNIIT Certified Professional, Software Development Diploma",
+            institution: "National Institute of Information Technology (NIIT)",
+            year: "2002 – 2004"
+        },
+        {
+            degree: "High School, Accounting and Finance",
+            institution: "BVB",
+            year: "1989 – 2001"
         }
     ],
 
     certifications: [
-        "PMP – Project Management Institute",
-        "Scrum Fundamentals Certified",
+        "Project Management Professional (PMP®) – Project Management Institute",
         "Microsoft Certified Trainer (MCT)",
-        "Microsoft Certified Application Developer (MCAD .NET)",
-        "Toastmasters Competent Leader (CL) & Competent Communicator (CC)",
-        "Certified Arcmate Administrator (7.2, 8 Enterprise, Capture 2.0, EziFlow)"
+        "Microsoft Certified Technology Specialist (MCTS)",
+        "Microsoft Certified Application Developer for Microsoft .NET (MCAD)",
+        "Scrum Fundamentals Certified Prep",
+        "Certified Arcmate Administrator (7.2, 8 Enterprise, Capture 2.0, EziFlow)",
+        "Certified Kodak Scanner Maintenance Specialist",
+        "Toastmasters International – Competent Leader (CL), Competent Communicator (CC), VP Membership (2008–2010)"
     ],
 
     languages: [
-        { language: "English", level: "Professional Working Proficiency" },
-        { language: "Hindi", level: "Native" },
-        { language: "Malayalam", level: "Native" }
+        { language: "English", level: "Native or Bilingual" },
+        { language: "Malayalam", level: "Full Professional" },
+        { language: "Hindi", level: "Professional Working" },
+        { language: "Slovak", level: "Elementary" }
     ],
 
     keywords: [
         "Senior Technical Business Analyst",
         "Product Owner",
+        "PMP",
+        "Requirements Engineering",
+        "API Integrations",
         "Agile Scrum",
         "SDLC",
         "User Stories",
@@ -298,11 +337,11 @@ export const resumeData: ResumeData = {
         {
             id: 1,
             title: "IBM Global Invoice Access Application",
-            role: "Technical Business Analysis & Product Delivery",
-            description: "Contributed to analysis and delivery of enterprise invoice-access workflows, including requirements, integrations, stakeholder collaboration, and acceptance criteria.",
+            role: "Senior Technical Business Analyst",
+            description: "Mapped invoice data enrichment workflows, cross-system integration requirements, and JSON/CSV/flat-file data processing across global IBM business units alongside backlog grooming and acceptance criteria.",
             icon: "🌍",
             gradient: "from-blue-500 to-cyan-500",
-            tags: ["Product Ownership", "PostgreSQL", "Python/Pandas", "IBM Cloud", "Agile/Scrum"],
+            tags: ["Technical BA", "Product Ownership", "API Integrations", "IBM Cloud", "Agile/Scrum"],
             featured: true,
             category: "enterprise",
             metric: "Global Scale Delivery",
@@ -310,11 +349,11 @@ export const resumeData: ResumeData = {
         {
             id: 2,
             title: "Enterprise Document Management System",
-            role: "Team Lead / Project Manager",
-            description: "Led implementation of comprehensive document management solutions for enterprise clients in Saudi Arabia. Managed cross-functional teams of 30+ members delivering mission-critical systems.",
+            role: "Account Project Manager / Team Lead",
+            description: "Led end-to-end implementation of Arcmate and Tarasol enterprise document management solutions in Saudi Arabia, directing cross-functional teams of 30+ members and document traceability frameworks.",
             icon: "🗂️",
             gradient: "from-emerald-500 to-teal-600",
-            tags: ["Arcmate Enterprise", "Team Leadership", "Project Management", "Document Control"],
+            tags: ["Arcmate Enterprise", "Tarasol", "Team Leadership", "Project Management", "Document Control"],
             featured: true,
             category: "enterprise",
             metric: "30+ Resource Management",
