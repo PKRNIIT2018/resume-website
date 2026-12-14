@@ -41,6 +41,8 @@ export interface Project {
     category: string;
     metric: string;
     link?: string;
+    challenge?: string;
+    result?: string;
 }
 
 export interface ResumeData {
@@ -327,25 +329,29 @@ export const resumeData: ResumeData = {
             id: 1,
             title: "IBM Global Invoice Access Application",
             role: "Senior Technical Business Analyst",
-            description: "Mapped invoice data enrichment workflows, cross-system integration requirements, and JSON/CSV/flat-file data processing across global IBM business units alongside backlog refinement and acceptance criteria.",
+            description: "Mapped invoice data enrichment workflows and cross-system integration requirements, and validated JSON, CSV and flat-file processing logic. Wrote user stories and acceptance criteria and managed the product backlog.",
+            challenge: "Invoice data from systems and business units around the world arrived in different formats (JSON, CSV and flat files) and had to be processed in a consistent way.",
+            result: "Developer-ready user stories and acceptance criteria, and processing logic checked against business needs for stakeholder reporting.",
             icon: "🌍",
             gradient: "from-blue-500 to-cyan-500",
             tags: ["Technical BA", "Backlog Management", "API Integrations", "IBM Cloud", "Agile/Scrum"],
             featured: true,
             category: "enterprise",
-            metric: "Global Scale Delivery",
+            metric: "Global IBM application",
         },
         {
             id: 2,
             title: "Enterprise Document Management System",
             role: "Account Project Manager / Team Lead",
-            description: "Led end-to-end implementation of Arcmate and Tarasol enterprise document management solutions in Saudi Arabia, directing cross-functional teams of 30+ members and document traceability frameworks.",
+            description: "Led delivery of Arcmate and Tarasol document management solutions in Saudi Arabia. Managed planning, resources, KPIs and risks, and set up document control and traceability processes.",
+            challenge: "Government and enterprise clients needed document management systems delivered with reliable document control and traceability, using a team of 30+ developers, QA engineers and support staff.",
+            result: "Document management projects delivered for government and enterprise clients, with workflows and documentation in place for the Arcmate and Tarasol platforms.",
             icon: "🗂️",
             gradient: "from-emerald-500 to-teal-600",
             tags: ["Arcmate Enterprise", "Tarasol", "Team Leadership", "Project Management", "Document Control"],
             featured: true,
             category: "enterprise",
-            metric: "30+ Resource Management",
+            metric: "Team of 30+ people",
         },
         {
             id: 3,

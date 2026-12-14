@@ -10,99 +10,102 @@ const projects = resumeData.projects.filter((project) => project.id === 1 || pro
 
 <BaseLayout
   title="Projects & Results | Prasanth Kunnumal Ramesh, PMP®"
-  description="Two selected enterprise case studies in technical business analysis and delivery."
+  description="Two selected enterprise projects in technical business analysis and delivery: the challenge, my contribution and the result."
 >
   <Header />
 
   <main id="main-content">
-    <!-- Hero Section -->
     <section class="page-hero">
       <div class="container">
         <h1>Projects & Results</h1>
         <p class="lead">
-          Two selected enterprise case studies. Claims are limited to verified delivery contributions.
+          Two enterprise projects I worked on: what the problem was, what I did and what came out of it.
         </p>
       </div>
     </section>
 
-    <!-- Projects Grid -->
     <section class="section">
-      <div class="container">
-        <div class="projects-grid" id="projects-grid" role="tabpanel">
-          {
-            projects.map((project) => (
-              <article
-                class="card project-card animate-on-scroll"
-                data-category={project.category}
-                data-featured={project.featured ? "true" : "false"}
-              >
-                <div class={`project-visual gradient-${project.id}`}>
-                  <span class="project-icon">{project.icon}</span>
-                  {project.featured && <span class="featured-badge">Featured</span>}
-                  <div class="project-metric-overlay">
-                    <span class="metric-label">Key Outcome</span>
-                    <span class="metric-value">{project.metric}</span>
-                  </div>
-                </div>
-                <div class="project-content">
-                  <span class="project-role">{project.role}</span>
-                  <h3>{project.title}</h3>
-                  <dl class="case-study">
-                    <div><dt>Challenge</dt><dd>Complex enterprise delivery requiring alignment across business, technical, and delivery stakeholders.</dd></div>
-                    <div><dt>Contribution</dt><dd>{project.description}</dd></div>
-                    <div><dt>Result</dt><dd>{project.metric}</dd></div>
-                  </dl>
-                  <div class="project-tags">
-                    {project.tags.map((tag) => (
-                      <span class="badge">{tag}</span>
-                    ))}
-                  </div>
-                  {project.link && (
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" class="project-link">
-                      View Live Project <span class="arrow">→</span>
-                    </a>
+      <div class="container projects-list">
+        {
+          projects.map((project) => (
+            <article class="case-study-card animate-on-scroll">
+              <div class={`case-visual gradient-${project.id}`}>
+                <span class="case-icon" aria-hidden="true">{project.icon}</span>
+                <span class="case-metric">{project.metric}</span>
+              </div>
+
+              <div class="case-body">
+                <p class="case-role">{project.role}</p>
+                <h2>{project.title}</h2>
+
+                <dl class="case-details">
+                  {project.challenge && (
+                    <div>
+                      <dt>Challenge</dt>
+                      <dd>{project.challenge}</dd>
+                    </div>
                   )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
+                  <div>
+                    <dt>What I did</dt>
+                    <dd>{project.description}</dd>
+                  </div>
+                  {project.result && (
+                    <div>
+                      <dt>Result</dt>
+                      <dd>{project.result}</dd>
+                    </div>
+                  )}
+                </dl>
+
+                <ul class="case-tags" aria-label="Skills used">
+                  {project.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" class="case-link">
+                    View live project <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
 
-    <!-- Key Achievements Section -->
-    <section class="section achievements-section bg-surface">
+    <section class="section bg-surface">
       <div class="container">
-        <h2 class="section-title">Professional Milestones</h2>
-        <div class="achievements-grid">
-          <div class="achievement-card card animate-on-scroll">
-            <div class="achievement-icon">🌍</div>
-            <h3>Global Impact</h3>
-            <p>Managed worldwide IBM application serving users across multiple countries and billing systems.</p>
+        <h2 class="section-title">Professional milestones</h2>
+        <div class="milestones-grid">
+          <div class="milestone card animate-on-scroll">
+            <div class="milestone-icon" aria-hidden="true">🌍</div>
+            <h3>Global reach</h3>
+            <p>Managed a worldwide IBM application used across multiple countries and billing systems.</p>
           </div>
-          <div class="achievement-card card animate-on-scroll">
-            <div class="achievement-icon">👥</div>
-            <h3>Team Leadership</h3>
-            <p>Led cross-functional teams of 30+ members delivering complex enterprise solutions.</p>
+          <div class="milestone card animate-on-scroll">
+            <div class="milestone-icon" aria-hidden="true">👥</div>
+            <h3>Team leadership</h3>
+            <p>Led cross-functional teams of 30+ people on enterprise document management projects.</p>
           </div>
-          <div class="achievement-card card animate-on-scroll">
-            <div class="achievement-icon">📊</div>
-            <h3>Data-Driven</h3>
+          <div class="milestone card animate-on-scroll">
+            <div class="milestone-icon" aria-hidden="true">📊</div>
+            <h3>Data and reporting</h3>
             <p>Used Python, Pandas and PostgreSQL for analytics and KPI tracking.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="section cta-section">
       <div class="container">
         <div class="cta-content">
           <h2>Looking for a Senior Technical Business Analyst?</h2>
           <p>
-            I bring enterprise business analysis, technical understanding and structured delivery experience to complex initiatives.
+            I bring enterprise business analysis, technical understanding and structured delivery experience to complex projects.
           </p>
-          <a href="/contact" class="btn btn-primary">Let's Discuss Your Project</a>
+          <a href="/contact" class="btn btn-primary">Get in touch</a>
         </div>
       </div>
     </section>
@@ -111,90 +114,7 @@ const projects = resumeData.projects.filter((project) => project.id === 1 || pro
   <Footer />
 </BaseLayout>
 
-<script>
-  const filterButtons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-  const projectCards = document.querySelectorAll<HTMLElement>(".project-card");
-
-  function updateFilter(button: HTMLButtonElement) {
-    filterButtons.forEach((btn) => {
-      btn.classList.remove("active");
-      btn.setAttribute("aria-selected", "false");
-      btn.setAttribute("tabindex", "-1");
-    });
-    
-    button.classList.add("active");
-    button.setAttribute("aria-selected", "true");
-    button.setAttribute("tabindex", "0");
-
-    const filter = button.getAttribute("data-filter");
-
-    projectCards.forEach((card) => {
-      const category = card.getAttribute("data-category");
-      const isFeatured = card.getAttribute("data-featured") === "true";
-      
-      const match = filter === "all" || 
-                   (filter === "featured" && isFeatured) || 
-                   category === filter;
-
-      if (match) {
-        card.style.display = "flex";
-        // Double rAF ensures browser repaints before starting opacity transition
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          card.style.opacity = "1";
-          card.style.transform = "scale(1)";
-        }));
-      } else {
-        card.style.opacity = "0";
-        card.style.transform = "scale(0.95)";
-        setTimeout(() => { card.style.display = "none"; }, 300);
-      }
-    });
-  }
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => updateFilter(button));
-
-    button.addEventListener("keydown", (e) => {
-      const buttons = Array.from(filterButtons);
-      const currentIndex = buttons.indexOf(button);
-      let targetIndex = currentIndex;
-
-      switch (e.key) {
-        case "ArrowRight":
-        case "ArrowDown":
-          e.preventDefault();
-          targetIndex = (currentIndex + 1) % buttons.length;
-          break;
-        case "ArrowLeft":
-        case "ArrowUp":
-          e.preventDefault();
-          targetIndex = (currentIndex - 1 + buttons.length) % buttons.length;
-          break;
-        case "Home":
-          e.preventDefault();
-          targetIndex = 0;
-          break;
-        case "End":
-          e.preventDefault();
-          targetIndex = buttons.length - 1;
-          break;
-        case "Enter":
-        case " ":
-          e.preventDefault();
-          updateFilter(button);
-          return;
-        default:
-          return;
-      }
-
-      buttons[targetIndex].focus();
-      updateFilter(buttons[targetIndex]);
-    });
-  });
-</script>
-
 <style>
-  /* Page Hero */
   .page-hero {
     padding: var(--space-8) 0 var(--space-6);
     background: linear-gradient(135deg, var(--surface) 0%, white 100%);
@@ -213,252 +133,159 @@ const projects = resumeData.projects.filter((project) => project.id === 1 || pro
     margin: 0 auto;
   }
 
-  /* Filter Section */
-  .filter-section {
-    padding: var(--space-4) 0;
-    background-color: white;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: var(--header-height);
-    z-index: 100;
-  }
-
-  .filters-container {
-    width: 100%;
-  }
-
-  .filters {
-    display: flex;
-    gap: var(--space-2);
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .filter-btn {
-    padding: 0.5rem 1.25rem;
-    border: 2px solid var(--border);
-    border-radius: var(--radius-full);
-    background-color: white;
-    color: var(--text);
-    font-weight: 600;
-    font-size: var(--text-sm);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-  }
-
-  .filter-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-  }
-
-  .filter-btn.active {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: white;
-  }
-
-  .filter-btn:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  .filter-btn:focus:not(:focus-visible) {
-    outline: none;
-  }
-
-  .filter-btn:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
-
-  /* Projects Grid */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
-  }
-
-  .project-card {
+  /* Case studies */
+  .projects-list {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    transition: opacity 0.3s ease, transform 0.3s ease, box-shadow var(--transition-base);
-    background: white;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--border);
+    gap: var(--space-6);
+    max-width: 1000px;
   }
 
-  .project-visual {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  .case-study-card {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-base);
+  }
+
+  .case-study-card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .case-visual {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    color: white;
+    text-align: center;
   }
 
-  .gradient-0 { background: linear-gradient(135deg, #7c3aed, #9333ea); }
   .gradient-1 { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
   .gradient-2 { background: linear-gradient(135deg, #10b981, #0d9488); }
-  .gradient-3 { background: linear-gradient(135deg, #f97316, #f59e0b); }
-  .gradient-4 { background: linear-gradient(135deg, #ec4899, #f43f5e); }
-  .gradient-5 { background: linear-gradient(135deg, #6366f1, #3b82f6); }
-  .gradient-6 { background: linear-gradient(135deg, #2563eb, #dc2626); }
 
-  .project-icon {
-    font-size: 3.5rem;
-    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
-    transition: transform var(--transition-base);
+  .case-icon {
+    font-size: 4rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
   }
 
-  .project-card:hover .project-icon {
-    transform: scale(1.1);
-  }
-
-  .featured-badge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(8px);
-    color: white;
-    padding: 0.25rem 0.75rem;
+  .case-metric {
+    font-size: var(--text-base);
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
     border-radius: var(--radius-full);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
   }
 
-  .project-metric-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-    color: white;
-    display: flex;
-    flex-direction: column;
+  .case-body {
+    padding: var(--space-5);
   }
 
-  .metric-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    opacity: 0.8;
-    letter-spacing: 0.05em;
-  }
-
-  .metric-value {
-    font-size: 1rem;
-    font-weight: 800;
-  }
-
-  .project-content {
-    padding: var(--space-4);
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .project-role {
+  .case-role {
     font-size: var(--text-xs);
     font-weight: 700;
-    color: var(--primary);
-    text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-
-  .project-content h3 {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-2);
-    color: var(--secondary);
-  }
-
-  .project-content p {
-    color: var(--text-light);
-    margin-bottom: var(--space-4);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    flex: 1;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: var(--space-4);
-  }
-
-  .badge {
-    background: #f1f5f9;
-    color: #475569;
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 700;
-    font-size: var(--text-sm);
+    text-transform: uppercase;
     color: var(--primary);
-    margin-top: auto;
-    transition: all var(--transition-fast);
+    margin-bottom: 0.5rem;
   }
 
-  .project-link:hover {
-    color: var(--accent);
-    gap: 0.75rem;
-  }
-
-  .arrow {
-    transition: transform var(--transition-fast);
-  }
-
-  .project-link:hover .arrow {
-    transform: translateX(2px);
-  }
-
-  /* Achievements Section */
-  .achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-  }
-
-  .achievement-card {
-    text-align: center;
-    padding: var(--space-6);
-  }
-
-  .achievement-icon {
-    font-size: 2.5rem;
+  .case-body h2 {
+    font-size: var(--text-2xl);
+    color: var(--secondary);
     margin-bottom: var(--space-3);
   }
 
-  .achievement-card h3 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
-    color: var(--secondary);
+  .case-details {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-3);
   }
 
-  .achievement-card p {
+  .case-details dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .case-details dd {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+  }
+
+  .case-tags li {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .case-link {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--primary);
+  }
+
+  /* Milestones */
+  .section-title {
+    text-align: center;
+    margin-bottom: var(--space-5);
+  }
+
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    max-width: calc(1000px - 2 * var(--space-4));
+    margin: 0 auto;
+  }
+
+  .milestone {
+    text-align: center;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .milestone-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .milestone h3 {
+    font-size: var(--text-lg);
+    color: var(--secondary);
+    margin-bottom: var(--space-1);
+  }
+
+  .milestone p {
     color: var(--text-light);
     font-size: var(--text-sm);
     line-height: 1.6;
   }
 
-  /* CTA Section */
+  /* CTA */
   .cta-section {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: white;
@@ -476,47 +303,35 @@ const projects = resumeData.projects.filter((project) => project.id === 1 || pro
     margin-bottom: var(--space-3);
   }
 
-  /* Responsive Design */
-  @media (max-width: 1024px) {
-    .projects-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   @media (max-width: 768px) {
-    .filter-section {
-      padding: var(--space-3) 0;
-    }
-
-    .filters-container {
-      overflow-x: auto;
-      padding-bottom: 4px;
-      /* Hide scrollbar for Chrome, Safari and Opera */
-      -webkit-overflow-scrolling: touch;
-      margin: 0 calc(-1 * var(--space-2));
-      padding: 0 var(--space-2);
-    }
-
-    .filters-container::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filters {
-      justify-content: flex-start;
-      flex-wrap: nowrap;
-    }
-
-    .projects-grid,
-    .achievements-grid {
-      grid-template-columns: 1fr;
-    }
-
     .page-hero h1 {
       font-size: var(--text-4xl);
     }
 
     .lead {
       font-size: var(--text-lg);
+    }
+
+    .case-study-card {
+      grid-template-columns: 1fr;
+    }
+
+    .case-visual {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: var(--space-3);
+    }
+
+    .case-icon {
+      font-size: 2.5rem;
+    }
+
+    .case-body {
+      padding: var(--space-4);
+    }
+
+    .milestones-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>
