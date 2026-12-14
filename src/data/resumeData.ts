@@ -72,70 +72,53 @@ export interface ResumeData {
 }
 
 export const resumeData: ResumeData = {
-    targetRole: "Senior Technical Business Analyst | Product Owner",
+    targetRole: "Senior Technical Business Analyst",
 
     personalInfo: {
         name: "Prasanth Kunnumal Ramesh",
-        title: "Senior Technical Business Analyst | Product Owner | PMP®",
+        title: "Senior Technical Business Analyst | Enterprise Applications | Project Management | PMP®",
         location: "Bratislava, Slovakia",
         email: "prasanth.k.ramesh@gmail.com",
         linkedin: "linkedin.com/in/prasanthkr",
         website: "https://resume-prasanthkr.vercel.app",
         workAuthorization: "Permanent resident in Slovakia; authorized to work without employer sponsorship",
-        noticePeriod: "2 Months (Negotiable)",
-        availability: "Open to Senior Technical BA, Senior BA, Product Owner, and IT Project Manager roles (Bratislava, hybrid, or remote)"
+        noticePeriod: "2 months (negotiable)",
+        availability: "Open to Senior Technical BA, Senior BA and IT Project Manager roles (Bratislava, hybrid or remote)"
     },
 
     hero: {
-        highlightLine: "20+ Years in Enterprise IT Delivery and Business Analysis",
-        description: "I translate complex business requirements into practical, technically feasible enterprise solutions—bridging stakeholders, product teams, architects, and engineers across API integrations, financial workflows, and Agile delivery.",
+        highlightLine: "20+ years in enterprise IT delivery and business analysis",
+        description: "I turn business requirements into clear, buildable specifications, working with stakeholders, product teams and engineers on API integrations, financial workflows and Agile delivery.",
     },
 
     executiveSummary:
-        "IT professional with 20+ years of international experience across enterprise software delivery, technical business analysis, project management, product ownership, and technical consulting. At IBM, experience spans enterprise invoicing and financial application workflows, cross-system integrations, API requirements, backlog management, acceptance criteria, user acceptance testing (UAT), and production support coordination. Earlier in my career, managed enterprise document management projects, coordinated cross-functional teams of 30+ people, and held technical training and leadership roles internationally. PMP®-certified, combining structured project delivery with Agile ways of working and practical AI-assisted analysis under human review and security controls.",
+        "IT professional with over 20 years of international experience in software delivery, business analysis, project management and technical consulting. At IBM, I work on enterprise invoicing and financial applications, covering cross-system integrations, API requirements, backlog management, acceptance criteria, User Acceptance Testing (UAT) and production support coordination. Earlier in my career, I managed enterprise document management projects, led cross-functional teams of 30+ people, and held technical training and leadership roles in several countries. I am PMP®-certified and combine structured project delivery with Agile ways of working.",
 
     coreCompetencies: [
         "Requirements Engineering",
         "Technical Business Analysis",
-        "Product Ownership & Backlog Management",
+        "Backlog Management",
         "Enterprise Applications & Systems Integration",
         "API Requirements & Data Mapping",
         "Agile Scrum & Kanban",
         "User Stories & Acceptance Criteria",
-        "UAT & Production Support Coordination",
+        "User Acceptance Testing (UAT) & Production Support Coordination",
         "Stakeholder Management",
         "Financial & Invoicing Workflows",
-        "AI-Assisted Analysis & Process Improvement"
+        "Project Management"
     ],
 
     skills: [
-        {
-            category: "AI-Assisted Analysis & Automation",
-            items: [
-                "IBM BOB",
-                "IBM watsonx Code Assistant",
-                "NotebookLM (Research & Synthesis)",
-                "Perplexity",
-                "Google Gemini",
-                "Claude",
-                "Codex",
-                "Microsoft Copilot",
-                "Ollama (Local LLMs)",
-                "Agentic AI Workflows (AntiGravity)",
-                "Prompt Engineering"
-            ]
-        },
         {
             category: "Business Analysis & Product Delivery",
             items: [
                 "Requirements Engineering",
                 "Technical Business Analysis",
-                "Product Ownership",
                 "Agile Methodologies (Scrum & Kanban)",
                 "Stakeholder Management",
-                "Backlog Grooming & Sprint Planning",
+                "Backlog Refinement & Sprint Planning",
                 "User Stories & Acceptance Criteria",
-                "UAT & Production Support Coordination",
+                "User Acceptance Testing (UAT) & Production Support Coordination",
                 "Data Mapping & Process Analysis",
                 "Jira & Confluence",
                 "Software Development Life Cycle (SDLC)",
@@ -155,6 +138,14 @@ export const resumeData: ResumeData = {
                 "Vulnerability Management",
                 "Git & Technical Documentation"
             ]
+        },
+        {
+            category: "AI-Assisted Analysis",
+            items: [
+                "IBM Bob",
+                "IBM watsonx Code Assistant",
+                "NotebookLM"
+            ]
         }
     ],
 
@@ -165,18 +156,17 @@ export const resumeData: ResumeData = {
             role: "Senior Technical Business Analyst",
             period: "04/2019 – Present",
             achievements: [
-                "Facilitated daily Scrum ceremonies, sprint planning, reviews, and retrospectives while managing complex product backlogs across global IBM business units.",
-                "Collaborated with global stakeholders to map invoice data enrichment workflows, translating complex business needs into Jira technical specifications and developer-ready user stories.",
-                "Liaised with application owners worldwide to standardize data processing, extraction, and loading procedures across the IBM ecosystem.",
-                "Analyzed large datasets in JSON, CSV, and flat-file formats to validate processing logic against business objectives and support monthly and quarterly stakeholder insights.",
-                "Supported release quality through acceptance criteria, user acceptance testing (UAT), production support coordination, and application/infrastructure vulnerability assessments.",
+                "Facilitated daily stand-ups and other Scrum ceremonies (sprint planning, reviews and retrospectives) and managed product backlogs for global IBM business units.",
+                "Worked with global stakeholders to map invoice data enrichment workflows and turn business needs into technical specifications and user stories in Jira.",
+                "Worked with application owners around the world to standardize how data is processed, extracted and loaded across IBM systems.",
+                "Analyzed JSON, CSV and flat-file datasets to validate processing logic and support monthly and quarterly stakeholder reporting.",
+                "Supported release quality through acceptance criteria, User Acceptance Testing (UAT), production support coordination and application and infrastructure vulnerability assessments.",
                 {
-                    title: "AI-Enhanced Productivity:",
+                    title: "AI-assisted work:",
                     items: [
-                        "Leveraged IBM BOB and IBM watsonx Code Assistant to analyze legacy system logic and support the translation of code into clear business requirements alongside SME review.",
-                        "Utilized NotebookLM to synthesize public technical standards and industry whitepapers into structured reference material.",
-                        "Applied Perplexity and Google Gemini for research into global data trends and public compliance frameworks.",
-                        "Explored agentic workflows and AI-assisted documentation with human review, confidentiality safeguards, and measurable business value."
+                        "Used IBM Bob and IBM watsonx Code Assistant to understand legacy system logic and document it as business requirements, with subject matter expert review.",
+                        "Used NotebookLM to summarize public technical standards and whitepapers into reference material.",
+                        "Explored AI-assisted workflows for documentation and analysis, with human review and appropriate data protection measures."
                     ]
                 }
             ]
@@ -188,11 +178,11 @@ export const resumeData: ResumeData = {
             role: "Account Project Manager / Team Lead",
             period: "06/2013 – 05/2018",
             achievements: [
-                "Directed and developed cross-functional teams of 30+ members across development, QA, and support for enterprise Document Management Systems (DMS).",
-                "Orchestrated end-to-end project lifecycles—encompassing strategic planning, resource allocation, KPI monitoring, and proactive risk mitigation—for government and tier-1 enterprise clients.",
-                "Managed high-value vendor relationships, complex supplier negotiations, and transparent communication with internal teams and external stakeholders.",
-                "Implemented delivery workflows, high-quality technical documentation, and rigorous document control and traceability frameworks for Arcmate and Tarasol platforms.",
-                "Certified Arcmate Administrator (7.2, 8 Enterprise, Capture 2.0, EziFlow) and Certified Kodak Scanner Maintenance Specialist supporting large-scale archiving projects."
+                "Led cross-functional teams of 30+ people across development, QA and support on enterprise Document Management Systems (DMS).",
+                "Managed projects from planning through delivery, including resource allocation, KPI tracking and risk management for government and enterprise clients.",
+                "Managed vendor relationships and supplier negotiations, and kept internal teams and external stakeholders informed.",
+                "Set up delivery workflows, technical documentation, and document control and traceability processes for the Arcmate and Tarasol platforms.",
+                "Supported large-scale archiving projects as a certified Arcmate administrator and Kodak scanner maintenance specialist."
             ]
         },
 
@@ -202,9 +192,9 @@ export const resumeData: ResumeData = {
             role: "Training Manager",
             period: "08/2010 – 04/2012",
             achievements: [
-                "Directed the design and delivery of advanced training modules covering the software development lifecycle (SDLC), programming languages, and project management methodologies.",
-                "Managed a multidisciplinary team of certified trainers at the Bratislava center (Palisády 33), overseeing technical mentorship and rigorous assessment frameworks.",
-                "Managed training budgets and cultivated corporate and academic partnerships to align curricula with European IT labor market needs."
+                "Designed and delivered training in the software development lifecycle (SDLC), programming languages and project management.",
+                "Managed a team of certified trainers at the Bratislava center, including technical mentoring and assessment.",
+                "Managed training budgets and maintained corporate and academic partnerships to match training to the European IT job market."
             ]
         },
 
@@ -214,9 +204,9 @@ export const resumeData: ResumeData = {
             role: "Assistant Academic Head",
             period: "08/2008 – 06/2010",
             achievements: [
-                "Directed a team of 7 certified trainers, overseeing daily academic operations, end-to-end faculty recruitment, technical interviewing, and instructional quality control.",
-                "Led the Electronic Course Management (ECM) department and conducted Training Needs Analysis (TNA) to support online and blended learning delivery.",
-                "Engineered software engineering curricula and was awarded \"Best Trainer of Aptech Qatar\" (2008–2009), alongside Toastmasters CL and CC certifications."
+                "Led a team of 7 certified trainers and managed academic operations, recruitment, technical interviews and instructional quality.",
+                "Led the Electronic Course Management (ECM) department and carried out Training Needs Analysis (TNA) for online and blended learning.",
+                "Developed software engineering training programs and received the \"Best Trainer of Aptech Qatar\" award for 2008–2009."
             ]
         },
 
@@ -226,9 +216,9 @@ export const resumeData: ResumeData = {
             role: "Senior Executive Trainer",
             period: "01/2008 – 08/2008",
             achievements: [
-                "Provided technical advisory, code review, and software design-pattern guidance to teams building enterprise .NET applications (C#, ASP.NET, ADO.NET).",
-                "Bridged front-end requirements and back-end logic during web application delivery while designing and delivering corporate technical training.",
-                "Conducted skill gap analyses and SDLC best-practice workshops for corporate engineering teams."
+                "Gave technical advice, code reviews and software design guidance to teams building enterprise .NET applications (C#, ASP.NET, ADO.NET).",
+                "Worked with development teams to align front-end requirements with back-end functionality, and delivered technical training.",
+                "Ran skills gap analyses and SDLC workshops for corporate engineering teams."
             ]
         },
 
@@ -238,9 +228,9 @@ export const resumeData: ResumeData = {
             role: "Technical Trainer",
             period: "01/2004 – 08/2006",
             achievements: [
-                "Delivered specialized technical instruction in software engineering foundations and supervised student development projects aligned with industry standards.",
-                "Administered Electronic Course Management (ECM) software, audited training materials, and streamlined student progress tracking workflows.",
-                "Acted as primary liaison between the local branch and Head Office to synchronize curriculum delivery and operational goals."
+                "Delivered software engineering training and supervised student development projects.",
+                "Administered Electronic Course Management (ECM) software, reviewed training materials and improved how student progress was tracked.",
+                "Was the main contact between the local branch and Head Office, coordinating curriculum delivery and operational requirements."
             ]
         },
 
@@ -250,8 +240,8 @@ export const resumeData: ResumeData = {
             role: "Trainer",
             period: "2004 – 2006",
             achievements: [
-                "Coached and mentored students in core software engineering principles, clean-code project architecture, and debugging workflows.",
-                "Guided students through career pathing and industry readiness to bridge academic theory and professional IT roles."
+                "Mentored students in software engineering principles, project architecture and debugging.",
+                "Supported students' career development and preparation for professional IT roles."
             ]
         }
     ],
@@ -279,10 +269,10 @@ export const resumeData: ResumeData = {
         "Microsoft Certified Trainer (MCT)",
         "Microsoft Certified Technology Specialist (MCTS)",
         "Microsoft Certified Application Developer for Microsoft .NET (MCAD)",
-        "Scrum Fundamentals Certified Prep",
         "Certified Arcmate Administrator (7.2, 8 Enterprise, Capture 2.0, EziFlow)",
         "Certified Kodak Scanner Maintenance Specialist",
-        "Toastmasters International – Competent Leader (CL), Competent Communicator (CC), VP Membership (2008–2010)"
+        "Toastmasters International – Competent Leader (CL), Competent Communicator (CC), VP Membership (2008–2010)",
+        "Scrum Fundamentals – certification preparation"
     ],
 
     languages: [
@@ -294,7 +284,6 @@ export const resumeData: ResumeData = {
 
     keywords: [
         "Senior Technical Business Analyst",
-        "Product Owner",
         "PMP",
         "Requirements Engineering",
         "API Integrations",
@@ -329,7 +318,7 @@ export const resumeData: ResumeData = {
             description: "Explored AI-assisted workflows for requirements synthesis, technical documentation, data mapping, and system understanding. Human review remains part of the process.",
             icon: "🤖",
             gradient: "from-violet-500 to-purple-600",
-            tags: ["AntiGravity", "IBM watsonx", "Prompt Engineering", "Ollama", "AI Agents"],
+            tags: ["IBM Bob", "IBM watsonx", "NotebookLM", "Prompt Engineering"],
             featured: true,
             category: "innovation",
             metric: "AI Workflow Exploration",
@@ -338,10 +327,10 @@ export const resumeData: ResumeData = {
             id: 1,
             title: "IBM Global Invoice Access Application",
             role: "Senior Technical Business Analyst",
-            description: "Mapped invoice data enrichment workflows, cross-system integration requirements, and JSON/CSV/flat-file data processing across global IBM business units alongside backlog grooming and acceptance criteria.",
+            description: "Mapped invoice data enrichment workflows, cross-system integration requirements, and JSON/CSV/flat-file data processing across global IBM business units alongside backlog refinement and acceptance criteria.",
             icon: "🌍",
             gradient: "from-blue-500 to-cyan-500",
-            tags: ["Technical BA", "Product Ownership", "API Integrations", "IBM Cloud", "Agile/Scrum"],
+            tags: ["Technical BA", "Backlog Management", "API Integrations", "IBM Cloud", "Agile/Scrum"],
             featured: true,
             category: "enterprise",
             metric: "Global Scale Delivery",

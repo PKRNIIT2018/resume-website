@@ -14,7 +14,7 @@ const formatBold = (text: string) =>
 ---
 
 <BaseLayout
-  title="About Me - Prasanth Kunnumal Ramesh, PMP® | Product Owner & Technical Business Analyst"
+  title="About Me - Prasanth Kunnumal Ramesh, PMP® | Senior Technical Business Analyst"
   description="Learn more about my 20+ years of IT expertise, certifications, and professional journey."
 >
   <Header />
@@ -25,7 +25,7 @@ const formatBold = (text: string) =>
       <div class="container">
         <h1 class="animate-on-scroll">Professional Profile</h1>
         <p class="lead animate-on-scroll">
-          20+ Years in Enterprise Applications, Business Analysis and Delivery
+          20+ years in enterprise applications, business analysis and delivery
         </p>
       </div>
     </section>
@@ -45,123 +45,41 @@ const formatBold = (text: string) =>
               <div class="ai-header">
                 <span class="ai-icon">🤖</span>
                 <div>
-                  <h3>Practical AI-Assisted Analysis</h3>
-                  <p class="ai-subheading">Tools support the work; business outcomes come first</p>
+                  <h3>AI-assisted analysis</h3>
+                  <p class="ai-subheading">Tools support the work; they don't replace review</p>
                 </div>
               </div>
               <p class="ai-intro">
-                I explore how AI-assisted tools can help with technical understanding, documentation and requirements analysis. All outputs require appropriate human validation, confidentiality safeguards and security review.
+                I use a small set of AI tools to understand existing systems, summarize documents and draft requirements. Everything is reviewed by people, and confidential data stays protected.
               </p>
 
               <!-- Tool Grid -->
               <div class="ai-tools-grid">
                 <div class="ai-tool-card ibm-card">
-                  <div class="tool-logo">🔵</div>
+                  <div class="tool-logo">🧠</div>
                   <div class="tool-info">
-                    <span class="tool-name">IBM Watson Orchestrate</span>
-                    <span class="tool-use">Agentic workflow automation & task orchestration across enterprise systems</span>
+                    <span class="tool-name">IBM Bob</span>
+                    <span class="tool-use">Understanding existing system logic and documenting it as business requirements</span>
                   </div>
                 </div>
                 <div class="ai-tool-card ibm-card">
                   <div class="tool-logo">💡</div>
                   <div class="tool-info">
-                    <span class="tool-name">IBM watsonx</span>
-                    <span class="tool-use">Code analysis, legacy system understanding & requirement acceleration</span>
-                  </div>
-                </div>
-                <div class="ai-tool-card ibm-card">
-                  <div class="tool-logo">🧠</div>
-                  <div class="tool-info">
-                    <span class="tool-name">IBM BOB</span>
-                    <span class="tool-use">Internal AI assistant for enterprise knowledge retrieval & documentation</span>
-                  </div>
-                </div>
-                <div class="ai-tool-card google-card">
-                  <div class="tool-logo">✨</div>
-                  <div class="tool-info">
-                    <span class="tool-name">Google Gemini</span>
-                    <span class="tool-use">Research synthesis, regulatory analysis & cross-domain requirement drafting</span>
-                  </div>
-                </div>
-                <div class="ai-tool-card">
-                  <div class="tool-info">
-                    <span class="tool-name">Claude & Codex</span>
-                    <span class="tool-use">Structured drafting, analysis, and engineering support with human review</span>
+                    <span class="tool-name">IBM watsonx Code Assistant</span>
+                    <span class="tool-use">Code analysis and legacy system understanding, reviewed with subject matter experts</span>
                   </div>
                 </div>
                 <div class="ai-tool-card google-card">
                   <div class="tool-logo">📚</div>
                   <div class="tool-info">
                     <span class="tool-name">NotebookLM</span>
-                    <span class="tool-use">Synthesizing large technical documents, RFPs & legacy specs at speed</span>
+                    <span class="tool-use">Summarizing public technical standards and whitepapers</span>
                   </div>
-                </div>
-                <div class="ai-tool-card anthropic-card">
-                  <div class="tool-logo">🔶</div>
-                  <div class="tool-info">
-                    <span class="tool-name">Claude (Anthropic)</span>
-                    <span class="tool-use">Deep reasoning, BRD/FRD drafting, acceptance criteria & gap analysis</span>
-                  </div>
-                </div>
-                <div class="ai-tool-card ms-card">
-                  <div class="tool-logo">🪟</div>
-                  <div class="tool-info">
-                    <span class="tool-name">Microsoft Copilot</span>
-                    <span class="tool-use">Enterprise productivity — meeting summaries, Jira/Confluence drafting</span>
-                  </div>
-                </div>
-                <div class="ai-tool-card local-card">
-                  <div class="tool-logo">🔒</div>
-                  <div class="tool-info">
-                    <span class="tool-name">Ollama (Local LLMs)</span>
-                    <span class="tool-use">Local experimentation with language models; data handling still requires review</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Workflow Stages -->
-              <div class="workflow-pipeline">
-                <div class="pipeline-stage">
-                  <span class="pipeline-label">Discovery</span>
-                  <div class="pipeline-tools">
-                    <span class="ptag">NotebookLM</span>
-                    <span class="ptag">Gemini</span>
-                    <span class="ptag">Perplexity</span>
-                  </div>
-                  <p>Support research and synthesis of technical documents</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-stage">
-                  <span class="pipeline-label">Analysis</span>
-                  <div class="pipeline-tools">
-                    <span class="ptag">watsonx</span>
-                    <span class="ptag">Claude</span>
-                    <span class="ptag">IBM BOB</span>
-                  </div>
-                  <p>Support legacy-system understanding with subject-matter expert validation</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-stage">
-                  <span class="pipeline-label">Orchestration</span>
-                  <div class="pipeline-tools">
-                    <span class="ptag">Watson Orchestrate</span>
-                    <span class="ptag">AntiGravity</span>
-                  </div>
-                  <p>Explore multi-step automation for suitable workflows</p>
-                </div>
-                <div class="pipeline-arrow">→</div>
-                <div class="pipeline-stage">
-                  <span class="pipeline-label">Delivery</span>
-                  <div class="pipeline-tools">
-                    <span class="ptag">Copilot</span>
-                    <span class="ptag">Ollama</span>
-                  </div>
-                  <p>Support drafting of requirements and acceptance criteria</p>
                 </div>
               </div>
 
               <div class="ai-impact-note">
-                <strong>Approach:</strong> Apply AI selectively to research, technical analysis and documentation while verifying the output and protecting confidential information.
+                <strong>Approach:</strong> I use AI for research, technical analysis and documentation, check the output, and keep confidential information protected.
               </div>
             </div>
           </div>
@@ -272,7 +190,7 @@ const formatBold = (text: string) =>
           <div class="cred-category animate-on-scroll">
             <h3>Top Skills</h3>
             <div class="skills-flex">
-              {resumeData.skills[1].items.slice(0, 10).map(skill => <span class="skill-tag">{skill}</span>)}
+              {resumeData.skills[0].items.slice(0, 10).map(skill => <span class="skill-tag">{skill}</span>)}
             </div>
           </div>
           <div class="cred-category animate-on-scroll">
