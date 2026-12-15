@@ -186,11 +186,11 @@ export const resumeData: ResumeData = {
             role: "Account Project Manager / Team Lead",
             period: "06/2013 – 05/2018",
             achievements: [
-                "Led cross-functional teams of 30+ people across development, QA and support on enterprise Document Management Systems (DMS).",
-                "Managed projects from planning through delivery, including resource allocation, KPI tracking and risk management for government and enterprise clients.",
-                "Managed vendor relationships and supplier negotiations, and kept internal teams and external stakeholders informed.",
-                "Set up delivery workflows, technical documentation, and document control and traceability processes for the Arcmate and Tarasol platforms.",
-                "Supported large-scale archiving projects as a certified Arcmate administrator and Kodak scanner maintenance specialist."
+                "Led a team of 30+ developers, QA engineers and support staff on document digitalization projects for King Fahad Medical University, Saudi Border Guards, FlyNas, SAAB Bank and NCB Bank.",
+                "Ran each project from planning to delivery: resource allocation, KPI tracking and risk management, with regular updates to internal teams and client stakeholders.",
+                "Managed vendor relationships and negotiated with suppliers.",
+                "Set up delivery workflows, technical documentation, and document control and traceability for the Arcmate and Tarasol platforms.",
+                "Delivered digitalization using Arcmate, Tarasol, document capture software and Kodak scanners, and supported archiving projects as a certified Arcmate administrator and Kodak scanner maintenance specialist."
             ]
         },
 
@@ -349,12 +349,12 @@ export const resumeData: ResumeData = {
             id: 2,
             title: "Enterprise Document Management System",
             role: "Account Project Manager / Team Lead",
-            description: "Led delivery of Arcmate and Tarasol document management solutions in Saudi Arabia. Managed planning, resources, KPIs and risks, and set up document control and traceability processes.",
-            challenge: "Government and enterprise clients needed document management systems delivered with reliable document control and traceability, using a team of 30+ developers, QA engineers and support staff.",
-            result: "Document management projects delivered for government and enterprise clients, with workflows and documentation in place for the Arcmate and Tarasol platforms.",
+            description: "Led document digitalization projects in Saudi Arabia for King Fahad Medical University, Saudi Border Guards, FlyNas, SAAB Bank and NCB Bank, using Arcmate, Tarasol, capture software and Kodak scanners.",
+            challenge: "Government, healthcare, airline and banking clients needed paper records digitalized, with reliable document control and traceability, using a team of 30+ developers, QA engineers and support staff.",
+            result: "Digitalization projects delivered for five clients, with delivery workflows, documentation and traceability in place for the Arcmate and Tarasol platforms.",
             icon: "🗂️",
             gradient: "from-emerald-500 to-teal-600",
-            tags: ["Arcmate Enterprise", "Tarasol", "Team Leadership", "Project Management", "Document Control"],
+            tags: ["Arcmate Enterprise", "Tarasol", "Kodak Scanners", "Document Capture", "Team Leadership", "Project Management"],
             featured: true,
             category: "enterprise",
             metric: "Team of 30+ people",
