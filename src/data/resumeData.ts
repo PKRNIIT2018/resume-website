@@ -43,6 +43,7 @@ export interface Project {
     link?: string;
     challenge?: string;
     result?: string;
+    clients?: string[];
 }
 
 export interface ResumeData {
@@ -358,6 +359,7 @@ export const resumeData: ResumeData = {
             featured: true,
             category: "enterprise",
             metric: "Team of 30+ people",
+            clients: ["King Fahad Medical University", "Saudi Border Guards", "FlyNas", "SAAB Bank", "NCB Bank"],
         },
         {
             id: 3,
