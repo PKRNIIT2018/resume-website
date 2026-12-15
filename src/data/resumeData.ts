@@ -94,7 +94,7 @@ export const resumeData: ResumeData = {
     },
 
     executiveSummary:
-        "IT professional with over 20 years of international experience in software delivery, business analysis, project management and technical consulting. At IBM, I work on enterprise invoicing and financial applications, covering cross-system integrations, API requirements, backlog management, acceptance criteria, User Acceptance Testing (UAT) and production support coordination. Earlier in my career, I managed enterprise document management projects, led cross-functional teams of 30+ people, and held technical training and leadership roles in several countries. I am PMP®-certified and combine structured project delivery with Agile ways of working.",
+        "IT professional with over 20 years of international experience in software delivery, business analysis, project management and technical consulting. I am PMP®-certified and combine structured project delivery with Agile ways of working.\n\nAt IBM, I work on enterprise invoicing and financial applications, covering cross-system integrations, API requirements, backlog management, acceptance criteria, User Acceptance Testing (UAT) and production support coordination.\n\nEarlier in my career, I managed enterprise document management projects, led cross-functional teams of 30+ people, and held technical training and leadership roles in several countries.",
 
     coreCompetencies: [
         "Requirements Engineering",

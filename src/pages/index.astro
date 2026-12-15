@@ -41,7 +41,7 @@ const achievements = [
             <div><dt>Location</dt><dd>{resumeData.personalInfo.location}</dd></div>
             <div><dt>Work authorization</dt><dd>{resumeData.personalInfo.workAuthorization}</dd></div>
             <div><dt>Notice period</dt><dd>{resumeData.personalInfo.noticePeriod}</dd></div>
-            <div><dt>Open to</dt><dd>{resumeData.personalInfo.availability}</dd></div>
+            <div><dt>Open to</dt><dd>{resumeData.personalInfo.availability.replace(/^Open to /, "")}</dd></div>
           </dl>
         </aside>
       </div>
@@ -140,6 +140,9 @@ const achievements = [
   .text-link { color: var(--primary); font-weight: 700; }
   .contact-section { background: var(--secondary); color: white; }
   .contact-section .eyebrow { color: #93c5fd; }
+  .contact-section h2 { color: white; }
+  .contact-section .btn-secondary { background: transparent; color: white; border-color: rgba(255, 255, 255, .5); }
+  .contact-section .btn-secondary:hover { background: rgba(255, 255, 255, .12); color: white; border-color: white; }
   .contact-content { display: flex; justify-content: space-between; gap: var(--space-5); align-items: center; }
   .contact-content h2 { margin: 0; }
   @media (max-width: 760px) {

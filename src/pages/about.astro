@@ -35,9 +35,11 @@ const formatBold = (text: string) =>
       <div class="container">
         <div class="content-grid">
           <div class="main-content animate-on-scroll">
-            <h2>Executive Summary</h2>
+            <h2>Summary</h2>
             <div class="summary-card">
-              <p set:html={formatBold(resumeData.executiveSummary)} />
+              {resumeData.executiveSummary.split("\n\n").map((paragraph) => (
+                <p set:html={formatBold(paragraph)} />
+              ))}
             </div>
             
             <!-- AI Specialization Section -->
@@ -86,13 +88,13 @@ const formatBold = (text: string) =>
           
           <div class="sidebar animate-on-scroll">
             <div class="info-card glass-panel">
-              <h3>Professional Snapshot</h3>
+              <h3>Professional snapshot</h3>
               <ul class="info-list">
                 <li><strong>Current focus:</strong> Enterprise applications, technical BA and product delivery at IBM</li>
                 <li><strong>Credentials:</strong> PMP®, MCT, MCTS, MCAD (.NET)</li>
-                <li><strong>Global Exp:</strong> 4 Countries (SK, SA, QA, IN)</li>
-                <li><strong>Impact:</strong> 30+ Member Teams</li>
-                <li><strong>Notice Period:</strong> {resumeData.personalInfo.noticePeriod}</li>
+                <li><strong>International experience:</strong> Slovakia, Saudi Arabia, Qatar and India</li>
+                <li><strong>Largest team led:</strong> 30+ people</li>
+                <li><strong>Notice period:</strong> {resumeData.personalInfo.noticePeriod}</li>
                 <li>
                   <span class="work-auth-badge">
                     🇸🇰 {resumeData.personalInfo.workAuthorization}
@@ -103,7 +105,7 @@ const formatBold = (text: string) =>
                 </li>
               </ul>
               <div class="sidebar-actions">
-                <a href="/contact" class="btn btn-primary full-width">Get In Touch</a>
+                <a href="/contact" class="btn btn-primary full-width">Get in touch</a>
               </div>
             </div>
           </div>
@@ -114,7 +116,7 @@ const formatBold = (text: string) =>
     <!-- Credly Badges -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title animate-on-scroll">Verified Badges</h2>
+        <h2 class="section-title animate-on-scroll">Verified badges</h2>
         <div class="badges-flex animate-on-scroll">
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a79d07bd-4ee1-4082-a8c7-a239203c9fb9" data-share-badge-host="https://www.credly.com"></div>
           <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="16583c75-9a60-4d6e-a549-ccd5d22219b9" data-share-badge-host="https://www.credly.com"></div>
@@ -127,7 +129,7 @@ const formatBold = (text: string) =>
     <!-- Professional Experience -->
     <section class="section bg-surface">
       <div class="container">
-        <h2 class="section-title animate-on-scroll">Career Journey</h2>
+        <h2 class="section-title animate-on-scroll">Career journey</h2>
         <div class="timeline-refined">
           {
             resumeData.experience.map((exp: any) => (
@@ -140,12 +142,17 @@ const formatBold = (text: string) =>
                 <div class="timeline-details">
                   <h3 class="timeline-role">{exp.role}</h3>
                   <ul class="achievement-list">
-                    {exp.achievements.slice(0, 4).map((ach: any) =>
+                    {exp.achievements.map((ach: any) =>
                       typeof ach === "string" ? (
                         <li set:html={formatBold(ach)} />
                       ) : (
-                        <li class="special-highlight">
-                          <strong>{ach.title}</strong> {ach.items[0]}
+                        <li class="achievement-group">
+                          <strong>{ach.title}</strong>
+                          <ul class="achievement-sublist">
+                            {ach.items.map((item: string) => (
+                              <li set:html={formatBold(item)} />
+                            ))}
+                          </ul>
                         </li>
                       ),
                     )}
@@ -161,7 +168,7 @@ const formatBold = (text: string) =>
     <!-- Visual Career Journey -->
     <section class="section infographic-section">
       <div class="container text-center">
-        <h2 class="section-title animate-on-scroll">Visual Impact Mapping</h2>
+        <h2 class="section-title animate-on-scroll">Visual impact mapping</h2>
         <p class="section-subtitle">A strategy-to-execution overview of my professional footprint.</p>
         <div class="infographic-preview-container animate-on-scroll" id="openInfographic">
             <Image
@@ -171,7 +178,7 @@ const formatBold = (text: string) =>
               quality={80}
               loading="lazy"
             />
-            <div class="overlay-hint">Click to Enlarge Impact Map</div>
+            <div class="overlay-hint">Click to enlarge</div>
         </div>
       </div>
     </section>
@@ -179,7 +186,7 @@ const formatBold = (text: string) =>
     <!-- Certifications -->
     <section class="section">
       <div class="container">
-        <h2 class="section-title animate-on-scroll">Expertise & Credentials</h2>
+        <h2 class="section-title animate-on-scroll">Expertise & credentials</h2>
         <div class="credentials-grid">
           <div class="cred-category animate-on-scroll">
             <h3>Key Certifications</h3>
@@ -237,7 +244,7 @@ const formatBold = (text: string) =>
     <section class="section bg-surface">
       <div class="container">
         <h2 class="section-title animate-on-scroll">
-          Professional Endorsements
+          Professional endorsements
         </h2>
         <div class="endorsements-grid animate-on-scroll">
           <div class="endorsement-card card">
@@ -273,7 +280,7 @@ const formatBold = (text: string) =>
             collaborations, or just connecting with fellow professionals.
           </p>
           <div class="cta-actions">
-            <a href="/contact" class="btn btn-primary">Get In Touch</a>
+            <a href="/contact" class="btn btn-primary">Get in touch</a>
             <a
               href="https://linkedin.com/in/prasanthkr"
               target="_blank"
@@ -343,6 +350,15 @@ const formatBold = (text: string) =>
     border-left: 4px solid var(--primary);
     box-shadow: var(--shadow-sm);
     margin-bottom: var(--space-6);
+  }
+
+  .summary-card p {
+    line-height: 1.75;
+    margin-bottom: var(--space-3);
+  }
+
+  .summary-card p:last-child {
+    margin-bottom: 0;
   }
 
   /* AI Specialization */
@@ -603,9 +619,18 @@ const formatBold = (text: string) =>
     font-weight: 700;
   }
 
-  .special-highlight {
+  .achievement-group {
     color: var(--secondary) !important;
-    font-weight: 500;
+  }
+
+  .achievement-sublist {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+  }
+
+  .achievement-sublist li::before {
+    content: "–";
   }
 
   /* Sidebar */
@@ -628,22 +653,26 @@ const formatBold = (text: string) =>
     font-size: var(--text-sm);
   }
 
+  .work-auth-badge,
+  .status-badge {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
   .work-auth-badge {
-    display: inline-block;
     background: #f0fdf4;
     color: #15803d;
     border: 1px solid #bbf7d0;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full);
-    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   .status-badge {
     background: #ecfdf5;
     color: #059669;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full);
+    border: 1px solid #a7f3d0;
     font-weight: 700;
   }
 

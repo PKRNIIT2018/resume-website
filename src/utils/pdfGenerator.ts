@@ -60,7 +60,7 @@ export function generateDynamicResumePDF() {
 
     // Executive Summary
     addText('SUMMARY', SIZE_HEADER, 'bold', [0, 102, 204], 4);
-    addText(resumeData.executiveSummary.replace(/\*\*/g, ''), SIZE_BODY, 'normal', [0, 0, 0], 8);
+    addText(resumeData.executiveSummary.replace(/\*\*/g, ''), SIZE_BODY, 'normal', [0, 0, 0], 12);
 
     // Core Competencies
     addText('CORE SKILLS', SIZE_HEADER, 'bold', [0, 102, 204], 4);
@@ -122,7 +122,17 @@ export function generateDynamicResumePDF() {
     // Certifications
     addText('CERTIFICATIONS', SIZE_HEADER, 'bold', [0, 102, 204], 4);
     resumeData.certifications.forEach(cert => {
-        addText(`• ${cert}`, SIZE_BODY, 'normal', [0, 0, 0], 2);
+        doc.setFontSize(SIZE_BODY);
+        doc.setFont(FONT_BODY, 'normal');
+        doc.setTextColor(0, 0, 0);
+        const certLines = doc.splitTextToSize(cert, maxWidth - 5);
+        if (y + (certLines.length * 5) > pageHeight - margin) {
+            doc.addPage();
+            y = margin;
+        }
+        doc.text('•', margin, y);
+        doc.text(certLines, margin + 5, y);
+        y += (certLines.length * 5) + 1;
     });
     y += 4;
 
