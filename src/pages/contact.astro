@@ -14,7 +14,7 @@ import Footer from "../components/Footer.astro";
     <section class="contact-section">
       <div class="container">
         <div class="contact-wrapper">
-          <h1>Get In Touch</h1>
+          <h1>Get in touch</h1>
           <p class="lead">
             Use the form below to discuss professional opportunities or collaborations.
           </p>
@@ -95,7 +95,7 @@ import Footer from "../components/Footer.astro";
             </div>
 
             <button type="submit" class="btn btn-primary full-width" id="submitBtn" disabled>
-              Send Message
+              Send message
             </button>
 
             <p class="form-status" id="formStatus" aria-live="polite"></p>
@@ -211,7 +211,7 @@ import Footer from "../components/Footer.astro";
       formStatus.textContent = "Something went wrong. Please try again or reach out on LinkedIn.";
       formStatus.classList.add("error");
       submitBtn.disabled = false;
-      submitBtn.textContent = "Send Message";
+      submitBtn.textContent = "Send message";
     }
   });
 </script>
@@ -369,6 +369,12 @@ import Footer from "../components/Footer.astro";
     margin: 0;
     color: var(--text-light);
     font-size: var(--text-sm);
+  }
+
+  .alt-contact .btn-outline {
+    width: 100%;
+    max-width: 18rem;
+    justify-content: center;
   }
 
   .btn-outline {

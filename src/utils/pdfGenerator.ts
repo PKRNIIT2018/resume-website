@@ -56,8 +56,8 @@ export function buildResumePDF(): jsPDF {
     addText(resumeData.personalInfo.linkedin, SIZE_BODY, 'normal', [80, 80, 80], 4);
     
     // Work Auth & Status
-    addText(`Status: ${resumeData.personalInfo.availability} | Notice: ${resumeData.personalInfo.noticePeriod}`, SIZE_BODY, 'italic', [0, 102, 204], 2);
-    addText(`Work Auth: ${resumeData.personalInfo.workAuthorization}`, SIZE_BODY, 'italic', [0, 102, 204], 6);
+    addText(`${resumeData.personalInfo.availability}. Notice period: ${resumeData.personalInfo.noticePeriod}.`, SIZE_BODY, 'italic', [0, 102, 204], 2);
+    addText(`Work authorization: ${resumeData.personalInfo.workAuthorization}.`, SIZE_BODY, 'italic', [0, 102, 204], 6);
 
     // Horizontal Line
     doc.setDrawColor(200, 200, 200);
@@ -65,11 +65,11 @@ export function buildResumePDF(): jsPDF {
     y += 8;
 
     // Executive Summary
-    addText('EXECUTIVE SUMMARY', SIZE_HEADER, 'bold', [0, 102, 204], 4);
-    addText(resumeData.executiveSummary.replace(/\*\*/g, ''), SIZE_BODY, 'normal', [0, 0, 0], 8);
+    addText('SUMMARY', SIZE_HEADER, 'bold', [0, 102, 204], 4);
+    addText(resumeData.executiveSummary.replace(/\*\*/g, ''), SIZE_BODY, 'normal', [0, 0, 0], 12);
 
     // Core Competencies
-    addText('CORE COMPETENCIES', SIZE_HEADER, 'bold', [0, 102, 204], 4);
+    addText('CORE SKILLS', SIZE_HEADER, 'bold', [0, 102, 204], 4);
     resumeData.skills.forEach(cat => {
         addText(cat.category, SIZE_SUBHEADER, 'bold', [50, 50, 50], 2);
         addText(cat.items.join(' • '), SIZE_BODY, 'normal', [0, 0, 0], 6);
@@ -126,9 +126,19 @@ export function buildResumePDF(): jsPDF {
     y += 4;
 
     // Certifications
-    addText('LICENSES & CERTIFICATIONS', SIZE_HEADER, 'bold', [0, 102, 204], 4);
+    addText('CERTIFICATIONS', SIZE_HEADER, 'bold', [0, 102, 204], 4);
     resumeData.certifications.forEach(cert => {
-        addText(`• ${cert}`, SIZE_BODY, 'normal', [0, 0, 0], 2);
+        doc.setFontSize(SIZE_BODY);
+        doc.setFont(FONT_BODY, 'normal');
+        doc.setTextColor(0, 0, 0);
+        const certLines = doc.splitTextToSize(cert, maxWidth - 5);
+        if (y + (certLines.length * 5) > pageHeight - margin) {
+            doc.addPage();
+            y = margin;
+        }
+        doc.text('•', margin, y);
+        doc.text(certLines, margin + 5, y);
+        y += (certLines.length * 5) + 1;
     });
     y += 4;
 
