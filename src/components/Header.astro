@@ -1,5 +1,6 @@
 ---
-const currentPath = Astro.url.pathname;
+// Prerendered paths end in a slash; nav paths do not.
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const navItems = [
   { name: "Home", path: "/" },

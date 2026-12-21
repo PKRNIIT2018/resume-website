@@ -1,8 +1,11 @@
 import type { APIRoute } from "astro";
+import { getSecret } from "astro:env/server";
 import { timingSafeEqual } from "node:crypto";
 import { ADMIN_SESSION_TTL_SECONDS, createAdminSession } from "../../../utils/adminSession";
 import { isRateLimited } from "../../../utils/rateLimit";
 import { isSameOriginRequest } from "../../../utils/requestSecurity";
+
+export const prerender = false;
 
 function safeEqual(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
@@ -26,7 +29,7 @@ export const POST: APIRoute = async ({ request, clientAddress, cookies }) => {
     return new Response(JSON.stringify({ ok: false }), { status: 400 });
   }
 
-  const adminPassword = import.meta.env.ADMIN_RESUME_PASSWORD;
+  const adminPassword = getSecret("ADMIN_RESUME_PASSWORD");
 
   if (!adminPassword || !safeEqual(body.password, adminPassword)) {
     return new Response(JSON.stringify({ ok: false }), { status: 401 });
@@ -49,4 +52,10 @@ export const POST: APIRoute = async ({ request, clientAddress, cookies }) => {
     status: 200,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
+};
+
+export const DELETE: APIRoute = ({ request, cookies }) => {
+  if (!isSameOriginRequest(request)) return new Response(null, { status: 403 });
+  cookies.delete("admin_session", { path: "/" });
+  return new Response(null, { status: 204 });
 };

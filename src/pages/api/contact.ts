@@ -1,6 +1,9 @@
 import type { APIRoute } from "astro";
+import { getSecret } from "astro:env/server";
 import { Resend } from "resend";
 import { isRateLimited } from "../../utils/rateLimit";
+
+export const prerender = false;
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (isRateLimited(`contact:${clientAddress}`, 5, 15 * 60 * 1000)) {
@@ -48,7 +51,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
   }
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
+  const apiKey = getSecret("RESEND_API_KEY");
   if (!apiKey) {
     return new Response(JSON.stringify({ error: "Email service not configured" }), {
       status: 503,

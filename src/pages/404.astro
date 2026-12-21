@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Page not found | Prasanth Kunnumal Ramesh" noindex={true}>
+  <Header />
+  <main id="main-content" class="container" style="padding-block: var(--space-10)">
+    <h1>Page not found</h1>
+    <p>This page does not exist or has moved.</p>
+    <p><a href="/">Go to the home page</a> or <a href="/contact">contact me</a>.</p>
+  </main>
+  <Footer />
+</BaseLayout>
