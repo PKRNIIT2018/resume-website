@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { htmlToText, rankJob } from "./jobs.ts";
+import { htmlToText, rankJob, withDeadline } from "./jobs.ts";
 
 const raw = {
   title: "Senior Business Analyst", company: "Acme", location: "Remote: Europe", url: "https://example.com/1",
@@ -95,4 +95,9 @@ test("detects the ad language and millisecond dates", () => {
 
 test("strips scripts from HTML", () => {
   assert.equal(htmlToText("<script>x()</script><b>A &amp; B</b>"), "A & B");
+});
+
+test("gives up on a stalled source", async () => {
+  await assert.rejects(withDeadline(new Promise(() => {}), 10), /Timed out/);
+  assert.equal(await withDeadline(Promise.resolve(1), 1_000), 1);
 });

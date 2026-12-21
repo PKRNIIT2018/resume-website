@@ -40,7 +40,7 @@ npm run dev
 | :-- | :-- |
 | `ADMIN_RESUME_PASSWORD`, `ADMIN_SESSION_SECRET` (32+ characters) | Signing in to `/admin` |
 | `RESEND_API_KEY` | Contact form |
-| `GMAIL_APP_PASSWORD` | Sending applications from your Gmail. A [Google app password](https://myaccount.google.com/apppasswords), not your normal password |
+| `GMAIL_APP_PASSWORD` | Sending applications from your Gmail, and reading Profesia.sk job alerts from its inbox (read-only) for the Slovakia search. A [Google app password](https://myaccount.google.com/apppasswords), not your normal password |
 | `GEMINI_API_KEY`, optional `GEMINI_MODEL` | AI drafts |
 | `JOOBLE_API_KEY`, `JOOBLE_API_KEY_CZ`, `_AT`, `_PL`, `_AE` (optional) | Local jobs from Jooble. One key per country, from that country's Jooble site |
 

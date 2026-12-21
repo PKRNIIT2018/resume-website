@@ -1,5 +1,6 @@
 import { COUNTRIES, joobleKeyName, type Country, type SearchType } from "./countries.ts";
 import { checkFit } from "./jobFit.ts";
+import { fetchAlertJobs, resolveJobUrl } from "./profesia.ts";
 
 export interface Job {
   id: string;
@@ -21,6 +22,8 @@ type RawJob = Omit<Job, "id" | "score" | "matched" | "warnings" | "skip" | "post
   postedAt: unknown;
   /** On-site or hybrid in the searched country. */
   local?: boolean;
+  /** Also accept related roles, whatever the search type. */
+  related?: boolean;
 };
 type Json = Record<string, any>;
 
@@ -69,7 +72,7 @@ export function rankJob(raw: RawJob, query: string, country: Country = "SK", inc
   const title = htmlToText(raw.title);
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const wordMatch = words.filter((word) => hasTerm(title, word)).length / (words.length || 1);
-  const titleMatch = includeRelated && RELATED_ROLES.test(title) ? Math.max(wordMatch, 0.5) : wordMatch;
+  const titleMatch = (includeRelated || raw.related) && RELATED_ROLES.test(title) ? Math.max(wordMatch, 0.5) : wordMatch;
   if (titleMatch < 0.5 && !hasTerm(description, query)) return null;
 
   const text = `${title} ${description}`;
@@ -180,6 +183,25 @@ const eures = (q: string, country: Country): Source => async () =>
     location: COUNTRIES[country].name, description: str(j.description), postedAt: j.creationDate, local: true,
   }));
 
+// Alerts give no description, so only the title can be judged.
+const profesia = (q: string, { user, pass }: Mailbox): Source => async () => {
+  const seen = new Set<string>();
+  const alerts = (await fetchAlertJobs(user, pass)).filter(({ title, company }) => {
+    const key = `${title}|${company}`.toLowerCase();
+    return !seen.has(key) && seen.add(key);
+  });
+  return Promise.all(alerts.map(async ({ trackingUrl, postedAt, ...job }) => {
+    const raw: RawJob = {
+      ...job, postedAt: postedAt && new Date(postedAt).toISOString(), source: "Profesia", description: "", related: true,
+      local: !(["CZ", "AT", "PL"] as const).some((c) => COUNTRIES[c].places.test(job.location)),
+      url: `https://www.profesia.sk/praca/?search_anywhere=${encodeURIComponent(`${job.title} ${job.company}`)}`,
+    };
+    // Look up the direct address only for jobs that will be listed.
+    const ranked = rankJob(raw, q);
+    return ranked && !ranked.skip ? { ...raw, url: (await resolveJobUrl(trackingUrl)) ?? raw.url } : raw;
+  }));
+};
+
 // Established startups and scale-ups that publish openings through their public job board API.
 const STARTUPS: { name: string; board: "greenhouse" | "ashby" | "lever"; slug: string }[] = [
   { name: "Bloomreach", board: "greenhouse", slug: "bloomreach" },
@@ -222,6 +244,11 @@ const startup = ({ name, board, slug }: (typeof STARTUPS)[number], country: Coun
     .filter((job) => job.local || remoteRegion.test(job.location));
 };
 
+export interface Mailbox {
+  user: string;
+  pass: string;
+}
+
 export interface JobSearch {
   query: string;
   location: string;
@@ -229,6 +256,8 @@ export interface JobSearch {
   type: SearchType;
   /** Jooble key for the chosen country, if there is one. */
   joobleKey?: string;
+  /** Gmail inbox that receives Profesia.sk alerts, if set up. */
+  mailbox?: Mailbox;
 }
 
 export interface JobSearchResult {
@@ -240,7 +269,7 @@ export interface JobSearchResult {
   missingKey?: string;
 }
 
-function sourcesFor({ query, location, country, type, joobleKey }: JobSearch): Sources {
+function sourcesFor({ query, location, country, type, joobleKey, mailbox }: JobSearch): Sources {
   if (type === "startups") return Object.fromEntries(STARTUPS.map((s) => [s.name, startup(s, country)]));
 
   const contractOnly = type === "freelance";
@@ -251,6 +280,7 @@ function sourcesFor({ query, location, country, type, joobleKey }: JobSearch): S
   if (country !== "AE") sources.Arbeitnow = arbeitnow;
   // EURES does not cover the UAE and lists no matching jobs for Slovakia.
   if (country !== "AE" && country !== "SK") sources.EURES = eures(query, country);
+  if (country === "SK" && mailbox) sources.Profesia = profesia(query, mailbox);
   if (joobleKey) sources.Jooble = jooble(query, location, country, joobleKey);
   return sources;
 }
@@ -261,15 +291,23 @@ const CACHE_MS = 6 * 60 * 60 * 1000;
 const PARTIAL_CACHE_MS = 10 * 60 * 1000;
 const cache = new Map<string, { expires: number; result: JobSearchResult }>();
 
+/** One stalled source must not hold up the results of the others. */
+const SOURCE_DEADLINE_MS = 20_000;
+export function withDeadline<T>(task: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout;
+  const deadline = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("Timed out")), ms); });
+  return Promise.race([task, deadline]).finally(() => clearTimeout(timer));
+}
+
 export async function searchJobs(search: JobSearch): Promise<JobSearchResult> {
-  const { query, location, country, type, joobleKey } = search;
-  const cacheKey = JSON.stringify([query, location, country, type, Boolean(joobleKey)]).toLowerCase();
+  const { query, location, country, type, joobleKey, mailbox } = search;
+  const cacheKey = JSON.stringify([query, location, country, type, Boolean(joobleKey), Boolean(mailbox)]).toLowerCase();
   const hit = cache.get(cacheKey);
   if (hit && Date.now() < hit.expires) return hit.result;
 
   const sources = sourcesFor(search);
   const names = Object.keys(sources);
-  const settled = await Promise.allSettled(names.map((name) => sources[name]()));
+  const settled = await Promise.allSettled(names.map((name) => withDeadline(sources[name](), SOURCE_DEADLINE_MS)));
 
   const unique = new Map<string, Job>();
   const failedSources: string[] = [];
