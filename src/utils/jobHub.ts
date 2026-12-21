@@ -10,6 +10,9 @@ interface Entry {
   status: string;
   followUp: string;
   addedAt: string;
+  /** Recruiters only: their position and the job they are linked to. */
+  position?: string;
+  job?: string;
 }
 
 const STORAGE_KEY = "job-hub-tracker";
@@ -64,6 +67,7 @@ function toEntry(raw: any): Entry | null {
     id: raw.id, kind: raw.kind === "recruiter" ? "recruiter" : "job", title: raw.title, company: text(raw.company),
     url: isHttp(text(raw.url)) ? raw.url : "", status: text(raw.status) || "Saved",
     followUp: text(raw.followUp), addedAt: text(raw.addedAt),
+    position: text(raw.position), job: text(raw.job),
   };
 }
 
@@ -123,6 +127,8 @@ export function initHub() {
     const existing = entries.find((e) => e.id === id);
     if (existing) {
       if (entry.status !== "Saved") Object.assign(existing, { status: entry.status, followUp: entry.followUp });
+      if (entry.position) existing.position = entry.position;
+      if (entry.job) existing.job = entry.job;
     } else {
       entries.unshift({ ...entry, id, addedAt: dateInput(new Date()) });
     }
@@ -150,7 +156,8 @@ export function initHub() {
       });
 
       const name = el("td", {}, entry.url ? link(entry.title, entry.url) : entry.title,
-        el("div", { className: "meta", textContent: [entry.kind === "recruiter" ? "Recruiter" : "Job", entry.company].filter(Boolean).join(", ") }));
+        el("div", { className: "meta", textContent: [entry.kind === "recruiter" ? entry.position || "Recruiter" : "Job", entry.company].filter(Boolean).join(", ") }),
+        ...(entry.job ? [el("div", { className: "meta", textContent: `For: ${entry.job}` })] : []));
       return el("tr", {}, name, el("td", {}, status), el("td", {}, followUp), el("td", { textContent: entry.addedAt }), el("td", {}, remove));
     }));
   }
@@ -213,6 +220,33 @@ export function initHub() {
   });
   searchForm.addEventListener("input", updateLinks);
 
+  const sameCompany = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+  /** LinkedIn has no open API for people or connections, so these open searches in the user's own session. */
+  function linkedInPeople(job: Job) {
+    if (!job.company || job.company === "Employer not stated") return [];
+    const q = encodeURIComponent;
+    const people = "https://www.linkedin.com/search/results/people/?keywords=";
+    const contacts = entries.filter((e) => e.kind === "recruiter" && sameCompany(e.company, job.company));
+    const add = el("button", { type: "button", className: "link", textContent: "Add a contact" });
+    add.addEventListener("click", () => {
+      recruiterForm.reset();
+      countNote();
+      field(recruiterForm, "company").value = job.company;
+      field(recruiterForm, "job").value = job.title.slice(0, 150);
+      $("recruiters").scrollIntoView();
+      field(recruiterForm, "title").focus();
+    });
+    return [
+      ...(contacts.length ? [el("p", { className: "meta", textContent: `Your contacts here: ${contacts.map((c) => [c.title, c.position].filter(Boolean).join(", ")).join("; ")}` })] : []),
+      el("ul", { className: "links" },
+        el("li", {}, link("Job on LinkedIn", `https://www.linkedin.com/jobs/search/?keywords=${q(`${job.title} ${job.company}`)}&location=${q(COUNTRIES[chosenCountry()].name)}`)),
+        el("li", {}, link("Recruiters at this company", `${people}${q(`${job.company} recruiter`)}`)),
+        el("li", {}, link("People you know here", `${people}${q(job.company)}&network=${q('["F"]')}`)),
+        el("li", {}, add)),
+    ];
+  }
+
   function jobItem(job: Job) {
     const prepare = el("button", { type: "button", className: "btn btn-primary", textContent: "Prepare application" });
     prepare.addEventListener("click", () => openApplication(job));
@@ -231,6 +265,7 @@ export function initHub() {
       ...(job.matched.length ? [el("p", { className: "meta", textContent: `Matches your profile: ${job.matched.join(", ")}` })] : []),
       ...(job.skip ? [el("p", { className: "warn", textContent: `Skipped: ${job.skip}` })] : []),
       ...(job.warnings.length ? [el("p", { className: "warn", textContent: job.warnings.join(". ") })] : []),
+      ...linkedInPeople(job),
       el("div", { className: "actions" }, prepare, save));
   }
 
@@ -351,7 +386,7 @@ export function initHub() {
     if (!recruiterForm.reportValidity()) return;
     if (note.value.trim() && !confirm("Replace the current note?")) return;
     run(draftNote, "recruiterStatus", "Drafting…", async () => {
-      const text = `Recruiter: ${value(recruiterForm, "title")}\nCompany: ${value(recruiterForm, "company")}\nTarget role: ${value(searchForm, "q")}\nLocation: ${value(searchForm, "location")}`;
+      const text = `Recruiter: ${value(recruiterForm, "title")}\nPosition: ${value(recruiterForm, "position")}\nCompany: ${value(recruiterForm, "company")}\nTarget role: ${value(recruiterForm, "job") || value(searchForm, "q")}\nLocation: ${value(searchForm, "location")}`;
       note.value = (await api("/api/admin/cover-letter", { kind: "recruiter", text })).text;
       countNote();
       say("recruiterStatus", "Draft ready. Review it before sending.");
@@ -362,7 +397,7 @@ export function initHub() {
     event.preventDefault();
     const url = value(recruiterForm, "url");
     const copied = await navigator.clipboard.writeText(note.value.trim()).then(() => true, () => false);
-    track({ kind: "recruiter", title: value(recruiterForm, "title"), company: value(recruiterForm, "company"), url, status: "Contacted", followUp: inDays(7) });
+    track({ kind: "recruiter", title: value(recruiterForm, "title"), company: value(recruiterForm, "company"), url, status: "Contacted", followUp: inDays(7), position: value(recruiterForm, "position"), job: value(recruiterForm, "job") });
     if (isHttp(url)) window.open(url, "_blank", "noopener");
     say("recruiterStatus", `Recruiter saved with a follow-up in 7 days. ${copied ? "Note copied." : "Copying was blocked, so copy the note by hand."}`);
   });
