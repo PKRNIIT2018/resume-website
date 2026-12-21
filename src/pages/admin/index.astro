@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { isAdminSessionValid } from "../../utils/adminSession";
+
+export const prerender = false;
+
+Astro.response.headers.set("Cache-Control", "no-store");
+const signedIn = isAdminSessionValid(Astro.cookies.get("admin_session")?.value);
+const statuses = ["Saved", "Applied", "Contacted", "Replied", "Interview", "Offer", "Rejected"];
+---
+
+<BaseLayout title="Job search | Admin" description="Private job search workspace" noindex={true}>
+  {!signedIn ? (
+    <main id="main-content" class="hub login">
+      <form id="loginForm" class="panel">
+        <h1>Job search</h1>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required /></label>
+        <p class="status" id="loginStatus" role="status"></p>
+        <button class="btn btn-primary">Sign in</button>
+      </form>
+    </main>
+  ) : (
+    <main id="main-content" class="hub" data-hub>
+      <header class="hub-head">
+        <h1>Job search</h1>
+        <nav aria-label="Sections">
+          <a href="#jobs">Find jobs</a>
+          <a href="#recruiters">Find recruiters</a>
+          <a href="#tracker">Tracker</a>
+          <a href="/admin/resume">CV</a>
+          <button type="button" class="link" id="signOut">Sign out</button>
+        </nav>
+      </header>
+
+      <section id="jobs" class="panel" aria-labelledby="jobsTitle">
+        <h2 id="jobsTitle">Find jobs</h2>
+        <form id="searchForm" class="row">
+          <label>Job title <input name="q" value="Business Analyst" minlength="2" maxlength="100" required /></label>
+          <label>Location <input name="location" value="Bratislava" maxlength="100" /></label>
+          <button class="btn btn-primary">Search</button>
+        </form>
+        <p class="hint">Results are mostly remote roles open to Europe. For on-site jobs, open the same search on:</p>
+        <ul class="links" id="portalLinks"></ul>
+        <p class="status" id="searchStatus" role="status"></p>
+        <ul class="results" id="results"></ul>
+        <button type="button" class="btn btn-secondary" id="ownJob">Apply to a job found elsewhere</button>
+      </section>
+
+      <section id="recruiters" class="panel" aria-labelledby="recruitersTitle">
+        <h2 id="recruitersTitle">Find recruiters</h2>
+        <p class="hint">These searches use the job title and location above and open in your own LinkedIn session.</p>
+        <ul class="links" id="recruiterLinks"></ul>
+        <form id="recruiterForm">
+          <div class="row">
+            <label>Recruiter name <input name="title" maxlength="100" required /></label>
+            <label>Agency or company <input name="company" maxlength="100" /></label>
+            <label>LinkedIn profile URL <input name="url" type="url" maxlength="2048" /></label>
+          </div>
+          <label>Connection note <textarea name="note" rows="4" aria-describedby="noteCount"></textarea></label>
+          <p class="hint" id="noteCount">0 characters. LinkedIn allows 300, or 200 on some free accounts.</p>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="draftNote">Draft note with AI</button>
+            <button class="btn btn-primary">Copy note, save and open profile</button>
+          </div>
+          <p class="status" id="recruiterStatus" role="status"></p>
+        </form>
+      </section>
+
+      <section id="tracker" class="panel" aria-labelledby="trackerTitle">
+        <h2 id="trackerTitle">Tracker</h2>
+        <p class="hint">Saved in this browser only. Export a backup before clearing browser data or changing device.</p>
+        <p class="status" id="trackerStatus" role="status"></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="trackerTitle">
+          <table>
+            <thead><tr><th>Role or contact</th><th>Status</th><th>Follow up</th><th>Added</th><th><span class="sr">Remove</span></th></tr></thead>
+            <tbody id="trackerRows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="exportBtn">Export backup</button>
+          <label class="btn btn-secondary file">Import backup <input type="file" id="importInput" accept="application/json" /></label>
+        </div>
+      </section>
+
+      <dialog id="applyDialog" aria-labelledby="applyTitle">
+        <form id="applyForm">
+          <h2 id="applyTitle">Prepare application</h2>
+          <div class="row">
+            <label>Job title <input name="title" maxlength="150" required /></label>
+            <label>Company <input name="company" maxlength="100" /></label>
+          </div>
+          <label>Job URL <input name="url" type="url" maxlength="2048" /></label>
+          <label>Job description <textarea name="description" rows="5" maxlength="30000"></textarea></label>
+          <label>In your own words <textarea name="notes" rows="4" maxlength="3000" aria-describedby="notesHint"></textarea></label>
+          <p class="hint" id="notesHint">Rough notes are fine. Why this job? What is one problem you solved that is like this work, and what happened? Without this, the letter can only repeat your CV.</p>
+          <button type="button" class="btn btn-secondary" id="draftLetter">Draft cover letter with AI</button>
+          <label>Cover letter <textarea name="message" rows="12" maxlength="10000"></textarea></label>
+          <p class="hint">Check every claim, then change a few sentences to how you would say them.</p>
+
+          <h3>Apply on the employer’s site</h3>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="downloadCv">Download CV</button>
+            <button type="button" class="btn btn-primary" id="openJob">Copy letter and open job</button>
+          </div>
+
+          <h3>Apply by email</h3>
+          <div class="row">
+            <label>Recipient email <input name="to" type="email" maxlength="254" /></label>
+            <label>Subject <input name="subject" maxlength="200" /></label>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="mailApp">Open in email app</button>
+            <button type="button" class="btn btn-primary" id="sendApplication">Send with CV attached</button>
+          </div>
+
+          <p class="status" id="applyStatus" role="status"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="markApplied">Mark as applied</button>
+            <button type="button" class="btn btn-secondary" id="closeDialog">Close</button>
+          </div>
+        </form>
+      </dialog>
+
+      <template id="statusOptions">{statuses.map((status) => <option>{status}</option>)}</template>
+    </main>
+  )}
+</BaseLayout>
+
+<script>
+  import { initHub } from "../../utils/jobHub";
+  initHub();
+</script>
+
+<style is:global>
+  .hub { max-width: 1000px; width: 100%; margin: 0 auto; padding: var(--space-3) var(--space-2) var(--space-8); }
+  .hub.login { max-width: 400px; padding-top: 15vh; }
+  .hub h1 { font-size: var(--text-3xl); }
+  .hub h2 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
+  .hub h3 { font-size: var(--text-lg); margin: var(--space-3) 0 var(--space-1); }
+  .hub-head, .hub-head nav { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .hub-head { justify-content: space-between; margin-bottom: var(--space-3); }
+  .hub .panel { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-3); margin-bottom: var(--space-3); scroll-margin-top: var(--space-2); }
+  .hub label { display: block; flex: 1 1 200px; min-width: 0; font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-2); }
+  .hub input, .hub textarea, .hub select { display: block; width: 100%; margin-top: .25rem; padding: .625rem; font: inherit; font-weight: 400; color: var(--text); background: white; border: 1px solid #7b8a9e; border-radius: var(--radius-md); }
+  .hub textarea { resize: vertical; }
+  .hub :is(input, textarea, select, button, a, .file, .table-wrap):is(:focus-visible, :focus-within) { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .hub .row { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: flex-end; }
+  .hub .row .btn { margin-bottom: var(--space-2); }
+  .hub .actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-1) 0; }
+  .hub .btn { padding: .625rem 1rem; font-size: var(--text-sm); }
+  .hub .btn:disabled { opacity: .55; cursor: progress; }
+  .hub .file { flex: 0 0 auto; margin: 0; position: relative; overflow: hidden; }
+  .hub .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .hub .link { background: none; border: 0; color: var(--primary); font: inherit; cursor: pointer; }
+  .hub .hint { font-size: var(--text-sm); color: #52606f; margin-bottom: var(--space-1); }
+  .hub .status { min-height: 1.5em; font-size: var(--text-sm); font-weight: 600; }
+  .hub .status.error { color: #b91c1c; }
+  .hub ul { list-style: none; padding: 0; margin: 0; }
+  .hub .links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2); }
+  .hub .results li { border-top: 1px solid var(--border); padding: var(--space-2) 0; }
+  .hub .results h3 { margin: 0; overflow-wrap: anywhere; }
+  .hub .meta { font-size: var(--text-sm); color: #52606f; margin: .25rem 0; }
+  .hub .warn { color: #92400e; font-size: var(--text-sm); font-weight: 600; margin: .25rem 0; }
+  .hub .table-wrap { overflow-x: auto; position: relative; }
+  .hub table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: var(--text-sm); }
+  .hub th, .hub td { text-align: left; padding: var(--space-1); border-bottom: 1px solid var(--border); }
+  .hub td:first-child { max-width: 280px; overflow-wrap: anywhere; }
+  .hub .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hub dialog { width: min(760px, calc(100vw - 2rem)); max-height: 90vh; margin: auto; padding: var(--space-3); border: 0; border-radius: var(--radius-lg); overflow-y: auto; }
+  .hub dialog::backdrop { background: rgb(15 23 42 / .6); }
+</style>

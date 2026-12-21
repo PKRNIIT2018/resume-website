@@ -1,7 +1,13 @@
 import jsPDF from 'jspdf';
 import { resumeData } from '../data/resumeData';
 
+export const resumeFileName = `Resume_${resumeData.personalInfo.name.replace(/\s+/g, '_')}.pdf`;
+
 export function generateDynamicResumePDF() {
+    buildResumePDF().save(resumeFileName);
+}
+
+export function buildResumePDF(): jsPDF {
     const doc = new jsPDF({
         orientation: 'portrait',
         unit: 'mm',
@@ -146,6 +152,5 @@ export function generateDynamicResumePDF() {
         4
     );
 
-    // Save the PDF
-    doc.save(`Resume_${resumeData.personalInfo.name.replace(/\s+/g, '_')}.pdf`);
+    return doc;
 }
