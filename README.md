@@ -14,7 +14,12 @@ All profile content comes from `src/data/resumeData.ts`: pages, the generated CV
 
 ## Job search workspace
 
-- **Find jobs** searches Himalayas, Jobicy, Remotive, Arbeitnow, and optionally Jooble. It ranks results against the profile and flags roles that may need German or exclude Slovakia. It also links to the same search on LinkedIn, Profesia.sk, EURES, and Indeed.
+- **Find jobs** covers Slovakia, Czechia, Austria, Poland and the UAE, with three types:
+  - *Jobs*: Himalayas, Remotive, Jobicy, Arbeitnow, EURES, and Jooble where a key is set.
+  - *Startups*: the public job boards of a fixed list of companies (`STARTUPS` in `src/utils/jobs.ts`).
+  - *Freelance*: contract roles from the remote job sources.
+
+  Results are ranked against the profile. Labels flag roles that may need another language or a work permit.
 - **Apply** drafts a cover letter for review. Send it by email with the CV attached, or copy it and open the employer's form.
 - **Find recruiters** opens LinkedIn and Google searches and drafts a connection note.
 - **Tracker** stores statuses and follow-up dates in the browser's local storage. Export a backup to move devices.
@@ -37,7 +42,7 @@ npm run dev
 | `RESEND_API_KEY` | Contact form |
 | `GMAIL_APP_PASSWORD` | Sending applications from your Gmail. A [Google app password](https://myaccount.google.com/apppasswords), not your normal password |
 | `GEMINI_API_KEY`, optional `GEMINI_MODEL` | AI drafts |
-| `JOOBLE_API_KEY` (optional) | Jooble results. Request the key from sk.jooble.org, since keys are per country |
+| `JOOBLE_API_KEY`, `JOOBLE_API_KEY_CZ`, `_AT`, `_PL`, `_AE` (optional) | Local jobs from Jooble. One key per country, from that country's Jooble site |
 
 Read secrets with `getSecret()` from `astro:env/server`. Astro inlines `import.meta.env` values into the build output.
 

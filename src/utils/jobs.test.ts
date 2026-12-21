@@ -37,10 +37,31 @@ test("tolerates query regex characters and bad dates", () => {
   assert.ok(rankJob({ ...raw, title: "C++ (senior)", postedAt: "nope" }, "c++ (senior)"));
 });
 
-test("boosts jobs in the searched location, capped at 100", () => {
-  const local = { ...raw, location: "Bratislava - Petržalka", description: "" };
-  assert.ok(rankJob(local, "business analyst", "bratislava")!.score > rankJob(local, "business analyst")!.score);
-  assert.ok(rankJob({ ...raw, location: "Bratislava" }, "business analyst", "Bratislava")!.score <= 100);
+test("boosts local jobs, capped at 100", () => {
+  const short = { ...raw, description: "" };
+  assert.ok(rankJob({ ...short, local: true }, "business analyst")!.score > rankJob(short, "business analyst")!.score);
+  assert.ok(rankJob({ ...raw, local: true }, "business analyst")!.score <= 100);
+});
+
+test("flags work permits only for on-site jobs outside Slovakia, without lowering the score", () => {
+  const local = { ...raw, local: true };
+  assert.deepEqual(rankJob(local, "business analyst", "SK")?.warnings, []);
+  assert.deepEqual(rankJob(raw, "business analyst", "AT")?.warnings, []);
+  const abroad = rankJob(local, "business analyst", "AT")!;
+  assert.deepEqual(abroad.warnings, ["May need a work permit"]);
+  assert.equal(abroad.score, rankJob(local, "business analyst", "SK")!.score);
+});
+
+test("includes related roles only when asked", () => {
+  const related = { ...raw, title: "Program Manager (Delivery Lead)", description: "" };
+  assert.equal(rankJob(related, "business analyst", "CZ"), null);
+  assert.ok(rankJob(related, "business analyst", "CZ", true));
+});
+
+test("detects the ad language and millisecond dates", () => {
+  const czech = rankJob({ ...raw, description: "Děláme řešení průběžně, měříme a zlepšujeme výběr, péče o klienty, příběh měsíce." }, "business analyst", "CZ");
+  assert.deepEqual(czech?.warnings, ["Czech may be required"]);
+  assert.equal(rankJob({ ...raw, postedAt: 1794625998740 }, "business analyst")?.postedAt?.slice(0, 4), "2026");
 });
 
 test("strips scripts from HTML", () => {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { COUNTRIES, SEARCH_TYPES } from "../../utils/countries";
 import { isAdminSessionValid } from "../../utils/adminSession";
 
 export const prerender = false;
@@ -35,11 +36,20 @@ const statuses = ["Saved", "Applied", "Contacted", "Replied", "Interview", "Offe
       <section id="jobs" class="panel" aria-labelledby="jobsTitle">
         <h2 id="jobsTitle">Find jobs</h2>
         <form id="searchForm" class="row">
+          <fieldset class="types">
+            <legend class="sr">Type of work</legend>
+            {Object.entries(SEARCH_TYPES).map(([value, label]) => (
+              <label><input type="radio" name="type" value={value} checked={value === "jobs"} /><span>{label}</span></label>
+            ))}
+          </fieldset>
+          <label>Country
+            <select name="country">{Object.entries(COUNTRIES).map(([code, { name }]) => <option value={code}>{name}</option>)}</select>
+          </label>
           <label>Job title <input name="q" value="Business Analyst" minlength="2" maxlength="100" required /></label>
           <label>Location <input name="location" value="Bratislava" maxlength="100" /></label>
           <button class="btn btn-primary">Search</button>
         </form>
-        <p class="hint">Results are mostly remote roles open to Europe. For on-site jobs, open the same search on:</p>
+        <p class="hint"><span id="typeHint"></span> Open the same search on:</p>
         <ul class="links" id="portalLinks"></ul>
         <p class="status" id="searchStatus" role="status"></p>
         <ul class="results" id="results"></ul>
@@ -144,6 +154,12 @@ const statuses = ["Saved", "Applied", "Contacted", "Replied", "Interview", "Offe
   .hub input, .hub textarea, .hub select { display: block; width: 100%; margin-top: .25rem; padding: .625rem; font: inherit; font-weight: 400; color: var(--text); background: white; border: 1px solid #7b8a9e; border-radius: var(--radius-md); }
   .hub textarea { resize: vertical; }
   .hub :is(input, textarea, select, button, a, .file, .table-wrap):is(:focus-visible, :focus-within) { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .hub .types { flex: 1 0 100%; display: flex; gap: var(--space-1); border: 0; margin-bottom: var(--space-2); }
+  .hub .types label { flex: 0 0 auto; margin: 0; position: relative; }
+  .hub .types input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .hub .types span { display: block; padding: .5rem 1rem; border: 1px solid #7b8a9e; border-radius: var(--radius-full); }
+  .hub .types input:checked + span { background: var(--primary); border-color: var(--primary); color: white; }
+  .hub .types input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
   .hub .row { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: flex-end; }
   .hub .row .btn { margin-bottom: var(--space-2); }
   .hub .actions { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-1) 0; }

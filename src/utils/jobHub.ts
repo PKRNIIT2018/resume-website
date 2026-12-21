@@ -1,3 +1,4 @@
+import { COUNTRIES, type Country, type SearchType } from "./countries";
 import type { Job } from "./jobs";
 
 interface Entry {
@@ -17,7 +18,7 @@ const isHttp = (url: string) => /^https?:\/\//i.test(url);
 const dateInput = (date: Date) => date.toLocaleDateString("sv-SE"); // YYYY-MM-DD in local time
 const inDays = (days: number) => dateInput(new Date(Date.now() + days * 86_400_000));
 const field = (form: HTMLFormElement, name: string) =>
-  form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+  form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 const value = (form: HTMLFormElement, name: string) => field(form, name).value.trim();
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -155,17 +156,49 @@ export function initHub() {
   }
 
   // Search
+  const TYPE_HINTS: Record<SearchType, string> = {
+    jobs: "Remote jobs open to the chosen country, plus local jobs where a source covers it.",
+    startups: "Openings at 13 established startups, including related roles such as product owner and project manager. Check employee reviews before applying.",
+    freelance: "Contract and freelance roles, mostly remote.",
+  };
+  const LOCAL_PORTALS: Record<Country, (q: string) => [string, string][]> = {
+    SK: (q) => [["Profesia.sk", `https://www.profesia.sk/praca/?search_anywhere=${q}`], ["Indeed", `https://sk.indeed.com/jobs?q=${q}`]],
+    CZ: (q) => [["Jobs.cz", `https://www.jobs.cz/prace/?q%5B%5D=${q}`], ["Indeed", `https://cz.indeed.com/jobs?q=${q}`]],
+    AT: (q) => [["karriere.at", `https://www.karriere.at/jobs?keywords=${q}`], ["Indeed", `https://at.indeed.com/jobs?q=${q}`]],
+    PL: (q) => [["Pracuj.pl", `https://www.pracuj.pl/praca/${q};kw`], ["Indeed", `https://pl.indeed.com/jobs?q=${q}`]],
+    AE: (q) => [["Bayt", `https://www.bayt.com/en/uae/jobs/?text_search=${q}`], ["Indeed", `https://ae.indeed.com/jobs?q=${q}`]],
+  };
+  const chosenCountry = () => value(searchForm, "country") as Country;
+  const chosenType = () => new FormData(searchForm).get("type") as SearchType;
+
   function updateLinks() {
     const role = value(searchForm, "q");
     const place = value(searchForm, "location");
     const q = encodeURIComponent;
     const items = (pairs: [string, string][]) => pairs.map(([text, href]) => el("li", {}, link(text, href)));
-    $("portalLinks").replaceChildren(...items([
-      ["LinkedIn Jobs", `https://www.linkedin.com/jobs/search/?keywords=${q(role)}&location=${q(place)}`],
-      ["Profesia.sk", `https://www.profesia.sk/praca/?search_anywhere=${q(`${role} ${place}`.trim())}`],
-      ["EURES (Slovakia)", `https://europa.eu/eures/portal/jv-se/search?page=1&resultsPerPage=10&keywordsEverywhere=${q(role)}&locationCodes=sk`],
-      ["Indeed Slovakia", `https://sk.indeed.com/jobs?q=${q(role)}&l=${q(place)}`],
-    ]));
+    const type = chosenType();
+    const country = chosenCountry();
+    const linkedIn = `https://www.linkedin.com/jobs/search/?keywords=${q(role)}&location=${q(place || COUNTRIES[country].name)}`;
+    const portals: Record<SearchType, [string, string][]> = {
+      jobs: [
+        ["LinkedIn Jobs", linkedIn],
+        ...LOCAL_PORTALS[country](q(role)),
+        ...(country === "AE" ? [] : [["EURES", `https://europa.eu/eures/portal/jv-se/search?page=1&resultsPerPage=10&keywordsEverywhere=${q(role)}&locationCodes=${country.toLowerCase()}`] as [string, string]]),
+      ],
+      startups: [
+        ["Wellfound", "https://wellfound.com/jobs"],
+        ["Y Combinator jobs", "https://www.workatastartup.com/jobs"],
+        ["Startup jobs via Google", `https://www.google.com/search?q=${q(`startup "${role}" jobs ${COUNTRIES[country].name}`)}`],
+      ],
+      freelance: [
+        ["LinkedIn contracts", `${linkedIn}&f_JT=C`],
+        ["freelancermap", `https://www.freelancermap.com/it-projects.html?query=${q(role)}`],
+        ["Upwork", `https://www.upwork.com/nx/search/jobs/?q=${q(role)}`],
+        ["Malt", `https://www.malt.com/s?q=${q(role)}`],
+      ],
+    };
+    $("typeHint").textContent = TYPE_HINTS[type];
+    $("portalLinks").replaceChildren(...items(portals[type]));
     const recruiters = `(recruiter OR headhunter OR "talent acquisition")`;
     $("recruiterLinks").replaceChildren(...items([
       ["Recruiters on LinkedIn", `https://www.linkedin.com/search/results/people/?keywords=${q(`${recruiters} IT ${place}`)}`],
@@ -174,6 +207,10 @@ export function initHub() {
       ["Recruitment agencies via Google", `https://www.google.com/search?q=${q(`IT recruitment agency ${place}`)}`],
     ]));
   }
+  field(searchForm, "country").addEventListener("change", () => {
+    field(searchForm, "location").value = COUNTRIES[chosenCountry()].city;
+    updateLinks();
+  });
   searchForm.addEventListener("input", updateLinks);
 
   function jobItem(job: Job) {
@@ -199,11 +236,12 @@ export function initHub() {
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
     run(searchForm.querySelector("button")!, "searchStatus", "Searching…", async () => {
-      const params = new URLSearchParams({ q: value(searchForm, "q"), location: value(searchForm, "location") });
-      const { jobs, failedSources } = await api(`/api/admin/jobs?${params}`);
+      const params = new URLSearchParams({ q: value(searchForm, "q"), location: value(searchForm, "location"), country: chosenCountry(), type: chosenType() });
+      const { jobs, failedSources, missingKey } = await api(`/api/admin/jobs?${params}`);
       $("results").replaceChildren(...jobs.map(jobItem));
       const failed = failedSources.length ? ` Unavailable right now: ${failedSources.join(", ")}.` : "";
-      say("searchStatus", `${jobs.length ? `${jobs.length} jobs, best match first.` : "No matches. Try a broader job title."}${failed}`);
+      const missing = missingKey ? ` Set ${missingKey} to add local jobs from Jooble.` : "";
+      say("searchStatus", `${jobs.length ? `${jobs.length} jobs, best match first.` : "No matches. Try a broader job title."}${failed}${missing}`);
     });
   });
 
