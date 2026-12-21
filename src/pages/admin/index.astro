@@ -53,6 +53,10 @@ const statuses = ["Saved", "Applied", "Contacted", "Replied", "Interview", "Offe
         <ul class="links" id="portalLinks"></ul>
         <p class="status" id="searchStatus" role="status"></p>
         <ul class="results" id="results"></ul>
+        <details id="skippedBox" hidden>
+          <summary id="skippedCount"></summary>
+          <ul class="results" id="skippedResults"></ul>
+        </details>
         <button type="button" class="btn btn-secondary" id="ownJob">Apply to a job found elsewhere</button>
       </section>
 
@@ -176,6 +180,8 @@ const statuses = ["Saved", "Applied", "Contacted", "Replied", "Interview", "Offe
   .hub .results li { border-top: 1px solid var(--border); padding: var(--space-2) 0; }
   .hub .results h3 { margin: 0; overflow-wrap: anywhere; }
   .hub .meta { font-size: var(--text-sm); color: #52606f; margin: .25rem 0; }
+  .hub details { margin: 1rem 0; }
+  .hub summary { cursor: pointer; font-weight: 600; }
   .hub .warn { color: #92400e; font-size: var(--text-sm); font-weight: 600; margin: .25rem 0; }
   .hub .table-wrap { overflow-x: auto; position: relative; }
   .hub table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: var(--text-sm); }

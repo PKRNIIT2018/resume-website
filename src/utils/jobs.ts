@@ -1,4 +1,5 @@
 import { COUNTRIES, joobleKeyName, type Country, type SearchType } from "./countries.ts";
+import { checkFit } from "./jobFit.ts";
 
 export interface Job {
   id: string;
@@ -12,9 +13,11 @@ export interface Job {
   score: number;
   matched: string[];
   warnings: string[];
+  /** Why the job does not fit the profile. Set only on skipped jobs. */
+  skip?: string;
 }
 
-type RawJob = Omit<Job, "id" | "score" | "matched" | "warnings" | "postedAt"> & {
+type RawJob = Omit<Job, "id" | "score" | "matched" | "warnings" | "skip" | "postedAt"> & {
   postedAt: unknown;
   /** On-site or hybrid in the searched country. */
   local?: boolean;
@@ -56,16 +59,7 @@ function toIsoDate(value: unknown): string | null {
 
 // Roles close to the profile that startups rarely title "business analyst".
 const RELATED_ROLES =
-  /business systems|systems analyst|product (owner|manager)|(project|program(me)?|delivery) manager|implementation (manager|consultant|specialist)|solutions? (analyst|consultant)/i;
-
-function adLanguage(text: string): string | undefined {
-  const count = (pattern: RegExp) => text.match(pattern)?.length ?? 0;
-  // ponytail: letters unique to each language, enough hits to rule out place and company names.
-  if (count(/[řůě]/gi) >= 8) return "Czech";
-  if (count(/[łąęś]/gi) >= 8) return "Polish";
-  if (count(/[ľĺŕ]/gi) >= 4) return "Slovak";
-  if (count(/\b(und|für|mit|wir|sie)\b/gi) >= 8) return "German";
-}
+  /business systems|requirements engineer|systems? analyst|product (owner|manager)|(project|program(me)?|delivery) manager|implementation (manager|consultant|specialist)|solutions? (analyst|consultant)/i;
 
 /** Returns null when the job is irrelevant to the query or has an unsafe link. */
 export function rankJob(raw: RawJob, query: string, country: Country = "SK", includeRelated = false): Job | null {
@@ -81,16 +75,14 @@ export function rankJob(raw: RawJob, query: string, country: Country = "SK", inc
   const text = `${title} ${description}`;
   const matched = PROFILE_TERMS.filter((term) => hasTerm(text, term));
 
-  const warnings: string[] = [];
-  if (/deutschkenntnisse|german (language|speaker|skills)|(fluent|native|business|professional)[^.]{0,30}german|\bdeutsch\b|\((m\/w\/d|w\/m\/d)\)/i.test(text)) {
-    warnings.push("German may be required");
-  } else {
-    const language = adLanguage(description);
-    if (language) warnings.push(`${language} may be required`);
-  }
+  const fit = checkFit(title, description);
+  const warnings = fit.warning ? [fit.warning] : [];
+  let skip = fit.skip;
   if (/\b(USA|US|United States|Canada)\b/.test(raw.location) && !/europe|\bEU\b|EMEA|worldwide|anywhere/i.test(raw.location) && !COUNTRIES[country].places.test(raw.location)) {
-    warnings.push(`Location may exclude ${COUNTRIES[country].name}`);
+    skip ??= `Not open to ${COUNTRIES[country].name}`;
   }
+  // Titles such as "Business Development Manager" share a word with the search but not the work.
+  if (!RELATED_ROLES.test(title) && (wordMatch < 0.5 || (wordMatch < 1 && matched.length < 4))) skip ??= "Different kind of role";
 
   // ponytail: keyword heuristic (title 60, eight profile terms = full 40, local +30 as local ads often arrive as short
   // snippets), swap for an LLM score if ranking disappoints.
@@ -112,6 +104,7 @@ export function rankJob(raw: RawJob, query: string, country: Country = "SK", inc
     score: Math.min(Math.max(score, 0), 100),
     matched,
     warnings,
+    ...(skip && { skip }),
   };
 }
 
@@ -240,6 +233,8 @@ export interface JobSearch {
 
 export interface JobSearchResult {
   jobs: Job[];
+  /** Relevant to the search but asking for something the profile lacks. */
+  skipped: Job[];
   failedSources: string[];
   /** Name of the variable to set when Jooble has no key for this country. */
   missingKey?: string;
@@ -291,8 +286,10 @@ export async function searchJobs(search: JobSearch): Promise<JobSearchResult> {
     }
   });
 
+  const ranked = [...unique.values()].sort((a, b) => b.score - a.score);
   const result: JobSearchResult = {
-    jobs: [...unique.values()].sort((a, b) => b.score - a.score).slice(0, 60),
+    jobs: ranked.filter((job) => !job.skip).slice(0, 60),
+    skipped: ranked.filter((job) => job.skip),
     failedSources,
     ...(type === "jobs" && !joobleKey && { missingKey: joobleKeyName(country) }),
   };

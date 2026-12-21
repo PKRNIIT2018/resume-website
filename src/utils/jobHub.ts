@@ -229,6 +229,7 @@ export function initHub() {
       el("p", { className: "meta", textContent: `${job.company}. ${location}` }),
       el("p", { className: "meta", textContent: `Match ${job.score}/100. Via ${job.source}${posted}` }),
       ...(job.matched.length ? [el("p", { className: "meta", textContent: `Matches your profile: ${job.matched.join(", ")}` })] : []),
+      ...(job.skip ? [el("p", { className: "warn", textContent: `Skipped: ${job.skip}` })] : []),
       ...(job.warnings.length ? [el("p", { className: "warn", textContent: job.warnings.join(". ") })] : []),
       el("div", { className: "actions" }, prepare, save));
   }
@@ -237,11 +238,14 @@ export function initHub() {
     event.preventDefault();
     run(searchForm.querySelector("button")!, "searchStatus", "Searching…", async () => {
       const params = new URLSearchParams({ q: value(searchForm, "q"), location: value(searchForm, "location"), country: chosenCountry(), type: chosenType() });
-      const { jobs, failedSources, missingKey } = await api(`/api/admin/jobs?${params}`);
+      const { jobs, skipped, failedSources, missingKey } = await api(`/api/admin/jobs?${params}`);
       $("results").replaceChildren(...jobs.map(jobItem));
+      $("skippedResults").replaceChildren(...skipped.map(jobItem));
+      $("skippedBox").hidden = !skipped.length;
+      $("skippedCount").textContent = `${skipped.length} skipped because they do not fit your profile`;
       const failed = failedSources.length ? ` Unavailable right now: ${failedSources.join(", ")}.` : "";
       const missing = missingKey ? ` Set ${missingKey} to add local jobs from Jooble.` : "";
-      say("searchStatus", `${jobs.length ? `${jobs.length} jobs, best match first.` : "No matches. Try a broader job title."}${failed}${missing}`);
+      say("searchStatus", `${jobs.length ? `${jobs.length} jobs that fit your profile, best match first.` : "No matching jobs. Try a broader job title."}${failed}${missing}`);
     });
   });
 

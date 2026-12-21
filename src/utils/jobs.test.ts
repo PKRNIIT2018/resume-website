@@ -25,12 +25,41 @@ test("does not match terms inside other words", () => {
   assert.ok(job && !job.matched.includes("ai") && !job.matched.includes("api"));
 });
 
-test("flags German and US-only roles and ranks them lower", () => {
-  const german = rankJob({ ...raw, title: "Business Analyst (m/w/d)" }, "business analyst");
-  const us = rankJob({ ...raw, location: "Remote: USA" }, "business analyst");
-  assert.deepEqual(german?.warnings, ["German may be required"]);
-  assert.deepEqual(us?.warnings, ["Location may exclude Slovakia"]);
-  assert.ok(us!.score < rankJob(raw, "business analyst")!.score);
+const skipFor = (description: string, title = raw.title) => rankJob({ ...raw, title, description }, "business analyst")?.skip;
+
+test("skips jobs that require a language the profile lacks", () => {
+  for (const text of [
+    "Fluency in German (C1+).", "Verhandlungssichere Deutsch- und Englischkenntnisse", "Deutsch mindestens B2",
+    "Candidate must be able to speak German & English proficiently", "Do you have professional proficiency in both German and English?",
+    "Solid communication skills in English, German. Any other languages would be an asset",
+    "nemecký jazyk na úrovni B2",
+  ]) assert.equal(skipFor(text), "German required", text);
+  assert.equal(skipFor("Fluency in Czech is a must(!) and English at least B2"), "Czech required");
+  assert.equal(skipFor("English at C1. Polish at B2/C1 Nice to have Very good German"), "Polish required");
+  assert.equal(skipFor("Fluent Russian and advanced English (C1 preferred)"), "Russian required");
+  for (const title of ["Business Analyst - German speaker", "Business Analyst with German (Shared Services)"]) assert.equal(skipFor("", title), "German required", title);
+  assert.equal(skipFor("", "Business Analyst - English/Spanish - Full Remote"), "Spanish required");
+});
+
+test("keeps jobs where the language is optional or about the market", () => {
+  for (const text of [
+    "Excellent English skills; German is an advantage.", "Fluent English is required; German is not mandatory",
+    "Deutschkenntnisse sind von Vorteil", "Nice to Have Additional European languages — German, French, Spanish, or Dutch are a real asset",
+    "Fluent English. Czech or Slovak is a plus.", "Sie kommunizieren sicher in Deutsch oder Englisch",
+    "a broader portfolio of German-speaking lenders", "Knowledge of the German market", "Part of the Deutsche Telekom Group",
+    "Based in the Czech Republic or Slovakia, fluent English", "nemecký jazyk výhodou",
+  ]) assert.equal(skipFor(text), undefined, text);
+});
+
+test("skips other requirements that cannot be met", () => {
+  assert.equal(rankJob({ ...raw, location: "Remote: USA" }, "business analyst")?.skip, "Not open to Slovakia");
+  assert.equal(skipFor("", "Business Analyst Internship"), "Student or trainee role");
+  assert.equal(skipFor("", "Junior Business Analyst (part-time for students)"), "Student or trainee role");
+  assert.equal(skipFor("Work with a business analyst. Agile, Jira, SQL, API.", "Full Stack Engineer"), "Different kind of role");
+  assert.equal(skipFor("EU citizenship is required"), "Citizenship or security clearance required");
+  assert.equal(skipFor("We hire regardless of citizenship status"), undefined);
+  assert.equal(skipFor("Sell things", "Business Development Manager"), "Different kind of role");
+  assert.deepEqual(rankJob({ ...raw, title: "Business Analyst (m/w/d)" }, "business analyst")?.warnings, ["German may be required"]);
 });
 
 test("tolerates query regex characters and bad dates", () => {
@@ -60,7 +89,7 @@ test("includes related roles only when asked", () => {
 
 test("detects the ad language and millisecond dates", () => {
   const czech = rankJob({ ...raw, description: "Děláme řešení průběžně, měříme a zlepšujeme výběr, péče o klienty, příběh měsíce." }, "business analyst", "CZ");
-  assert.deepEqual(czech?.warnings, ["Czech may be required"]);
+  assert.equal(czech?.skip, "Written in Czech");
   assert.equal(rankJob({ ...raw, postedAt: 1794625998740 }, "business analyst")?.postedAt?.slice(0, 4), "2026");
 });
 
